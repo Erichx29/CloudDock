@@ -1,0 +1,879 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "云坞 WebDAV 托盘服务"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "云坞 管理"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "云坞"
+    },
+    {
+      "name": "statusbar_desc",
+      "value": "状态栏托盘弹窗"
+    },
+    {
+      "name": "internet_reason",
+      "value": "用于访问本机 WebDAV 管理后台与探测服务状态"
+    },
+    {
+      "name": "terminate_reason",
+      "value": "关闭窗口时保持服务与托盘常驻"
+    },
+    {
+      "name": "app_title",
+      "value": "云坞"
+    },
+    {
+      "name": "status_running",
+      "value": "服务运行中"
+    },
+    {
+      "name": "status_stopped",
+      "value": "服务未运行"
+    },
+    {
+      "name": "status_starting",
+      "value": "启动中…"
+    },
+    {
+      "name": "btn_start",
+      "value": "启动"
+    },
+    {
+      "name": "btn_starting",
+      "value": "启动中"
+    },
+    {
+      "name": "btn_stop",
+      "value": "停止"
+    },
+    {
+      "name": "btn_refresh",
+      "value": "刷新"
+    },
+    {
+      "name": "btn_settings",
+      "value": "设置"
+    },
+    {
+      "name": "btn_retry",
+      "value": "重试"
+    },
+    {
+      "name": "btn_copy",
+      "value": "复制"
+    },
+    {
+      "name": "btn_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "btn_confirm",
+      "value": "确定"
+    },
+    {
+      "name": "btn_start_service",
+      "value": "启动服务"
+    },
+    {
+      "name": "btn_close",
+      "value": "关闭"
+    },
+    {
+      "name": "info_webdav_label",
+      "value": "WebDAV 地址"
+    },
+    {
+      "name": "info_admin_label",
+      "value": "管理页"
+    },
+    {
+      "name": "info_lan_label",
+      "value": "局域网地址"
+    },
+    {
+      "name": "info_lan_unavailable",
+      "value": "未连接网络"
+    },
+    {
+      "name": "info_lan_tip",
+      "value": "同一局域网内的设备可通过此地址访问"
+    },
+    {
+      "name": "info_copy_diag",
+      "value": "复制诊断信息"
+    },
+    {
+      "name": "a11y_copy_webdav",
+      "value": "复制 WebDAV 地址"
+    },
+    {
+      "name": "a11y_copy_admin",
+      "value": "复制管理页地址"
+    },
+    {
+      "name": "a11y_copy_lan",
+      "value": "复制局域网地址"
+    },
+    {
+      "name": "a11y_lan_info",
+      "value": "查看局域网地址说明"
+    },
+    {
+      "name": "msg_copied_webdav",
+      "value": "已复制 WebDAV 地址"
+    },
+    {
+      "name": "msg_copied_admin",
+      "value": "已复制管理页地址"
+    },
+    {
+      "name": "msg_copied_lan",
+      "value": "已复制局域网地址"
+    },
+    {
+      "name": "msg_copied_diag",
+      "value": "诊断信息已复制"
+    },
+    {
+      "name": "msg_copied_oauth_code",
+      "value": "授权码已复制"
+    },
+    {
+      "name": "msg_copy_failed",
+      "value": "复制失败："
+    },
+    {
+      "name": "msg_manual_stopped",
+      "value": "服务已手动停止，点击「启动」可重新启动"
+    },
+    {
+      "name": "msg_auto_starting",
+      "value": "正在自动启动服务…"
+    },
+    {
+      "name": "msg_preparing_env",
+      "value": "正在准备运行环境，请稍候…"
+    },
+    {
+      "name": "msg_starting_service",
+      "value": "正在启动服务，请稍候…"
+    },
+    {
+      "name": "msg_loading_admin",
+      "value": "服务已就绪，正在加载管理后台…"
+    },
+    {
+      "name": "msg_reconnecting",
+      "value": "服务正在重启，请稍候…"
+    },
+    {
+      "name": "msg_web_load_failed",
+      "value": "管理页加载失败："
+    },
+    {
+      "name": "msg_web_load_failed_generic",
+      "value": "管理页加载失败，请点击重试"
+    },
+    {
+      "name": "msg_empty_hint",
+      "value": "启动服务后即可在此管理 WebDAV"
+    },
+    {
+      "name": "msg_stopped_hint",
+      "value": "点击「启动」按钮即可重新运行服务"
+    },
+    {
+      "name": "settings_title",
+      "value": "设置"
+    },
+    {
+      "name": "settings_section_appearance",
+      "value": "外观"
+    },
+    {
+      "name": "settings_theme_system",
+      "value": "跟随系统"
+    },
+    {
+      "name": "settings_theme_light",
+      "value": "浅色"
+    },
+    {
+      "name": "settings_theme_dark",
+      "value": "深色"
+    },
+    {
+      "name": "settings_section_language",
+      "value": "语言"
+    },
+    {
+      "name": "settings_lang_system",
+      "value": "跟随系统"
+    },
+    {
+      "name": "settings_lang_zh",
+      "value": "简体中文"
+    },
+    {
+      "name": "settings_lang_en",
+      "value": "English"
+    },
+    {
+      "name": "settings_lang_hint",
+      "value": "切换语言后立即生效（主页面、托盘与后台管理页同步）"
+    },
+    {
+      "name": "settings_section_service",
+      "value": "服务"
+    },
+    {
+      "name": "settings_close_hint",
+      "value": "关闭窗口时提示已最小化到托盘"
+    },
+    {
+      "name": "settings_section_password",
+      "value": "管理密码"
+    },
+    {
+      "name": "settings_change_pwd",
+      "value": "修改管理密码"
+    },
+    {
+      "name": "settings_section_about",
+      "value": "关于"
+    },
+    {
+      "name": "settings_version",
+      "value": "版本"
+    },
+    {
+      "name": "settings_ports",
+      "value": "端口"
+    },
+    {
+      "name": "settings_ports_value",
+      "value": "WebDAV 1910 · 管理页 3010"
+    },
+    {
+      "name": "settings_autostart_hint",
+      "value": "关闭窗口后仅最小化到托盘，服务继续在后台运行；如需开机自启，请在「设置 > 应用启动管理」中允许本应用自启动。"
+    },
+    {
+      "name": "settings_diagnostics",
+      "value": "诊断信息"
+    },
+    {
+      "name": "settings_diagnostics_copy",
+      "value": "复制诊断信息"
+    },
+    {
+      "name": "pwd_title",
+      "value": "修改管理密码"
+    },
+    {
+      "name": "pwd_current_placeholder",
+      "value": "当前管理密码"
+    },
+    {
+      "name": "pwd_new_placeholder",
+      "value": "新管理密码（4~32位）"
+    },
+    {
+      "name": "pwd_confirm_placeholder",
+      "value": "再次输入新密码"
+    },
+    {
+      "name": "pwd_save",
+      "value": "保存"
+    },
+    {
+      "name": "pwd_err_old_empty",
+      "value": "请输入当前管理密码"
+    },
+    {
+      "name": "pwd_err_len",
+      "value": "密码长度需为 4~32 位"
+    },
+    {
+      "name": "pwd_err_mismatch",
+      "value": "两次输入的密码不一致"
+    },
+    {
+      "name": "pwd_err_old_wrong",
+      "value": "当前管理密码不正确，修改已取消"
+    },
+    {
+      "name": "pwd_ok",
+      "value": "密码已修改，请用新密码重新登录管理后台"
+    },
+    {
+      "name": "pwd_checking",
+      "value": "校验中…"
+    },
+    {
+      "name": "pwd_saving",
+      "value": "保存中…"
+    },
+    {
+      "name": "pwd_fail_prefix",
+      "value": "修改失败："
+    },
+    {
+      "name": "pwd_exception_prefix",
+      "value": "修改异常："
+    },
+    {
+      "name": "first_run_title",
+      "value": "首次使用 · 设置管理密码"
+    },
+    {
+      "name": "first_run_default_pwd",
+      "value": "初始默认管理密码："
+    },
+    {
+      "name": "first_run_copy_default",
+      "value": "复制默认密码"
+    },
+    {
+      "name": "first_run_desc",
+      "value": "你可以保留默认密码进入，或修改为自己的密码。之后修改后台密码均需验证原密码。密码仅保存在本机应用沙箱中，清除应用数据或卸载后会重置为初始默认密码。"
+    },
+    {
+      "name": "first_run_forgot_hint",
+      "value": "忘记密码时，可在首页连续快速点击「刷新」5 次，将管理密码重置为初始默认密码。"
+    },
+    {
+      "name": "first_run_tray_hint",
+      "value": "关闭窗口后仅最小化到托盘，服务继续在后台运行；如需开机自启，请在「设置 > 应用启动管理」中允许本应用自启动。"
+    },
+    {
+      "name": "first_run_keep",
+      "value": "保留默认密码进入"
+    },
+    {
+      "name": "first_run_change",
+      "value": "修改密码"
+    },
+    {
+      "name": "first_run_save_enter",
+      "value": "保存并进入"
+    },
+    {
+      "name": "first_run_back",
+      "value": "返回"
+    },
+    {
+      "name": "first_run_saved_keep",
+      "value": "已进入，请使用初始默认密码登录管理后台"
+    },
+    {
+      "name": "first_run_saved_change",
+      "value": "密码已设置，请用新密码重新登录管理后台"
+    },
+    {
+      "name": "first_run_saving",
+      "value": "正在保存…"
+    },
+    {
+      "name": "first_run_save_fail_prefix",
+      "value": "保存失败："
+    },
+    {
+      "name": "first_run_save_exception_prefix",
+      "value": "保存异常："
+    },
+    {
+      "name": "first_run_copied_default",
+      "value": "默认密码已复制"
+    },
+    {
+      "name": "dlg_stop_title",
+      "value": "停止服务"
+    },
+    {
+      "name": "dlg_stop_msg",
+      "value": "停止后将无法访问 WebDAV 与管理页，确定停止吗？"
+    },
+    {
+      "name": "dlg_reset_title",
+      "value": "重置管理密码"
+    },
+    {
+      "name": "dlg_reset_msg",
+      "value": "将把管理密码重置为初始默认密码并重启服务，确定继续吗？"
+    },
+    {
+      "name": "msg_reset_ok_prefix",
+      "value": "已重置为初始默认密码 "
+    },
+    {
+      "name": "msg_reset_ok_suffix",
+      "value": "，请重新登录管理后台"
+    },
+    {
+      "name": "msg_reset_fail_prefix",
+      "value": "备用重置失败："
+    },
+    {
+      "name": "msg_reset_exception_prefix",
+      "value": "备用重置异常："
+    },
+    {
+      "name": "tray_status_running",
+      "value": "服务运行中"
+    },
+    {
+      "name": "tray_status_stopped",
+      "value": "服务未运行"
+    },
+    {
+      "name": "tray_webdav_label",
+      "value": "WebDAV"
+    },
+    {
+      "name": "tray_admin_label",
+      "value": "管理页"
+    },
+    {
+      "name": "tray_btn_open_admin",
+      "value": "打开管理页"
+    },
+    {
+      "name": "tray_btn_start",
+      "value": "启动服务"
+    },
+    {
+      "name": "tray_btn_stop",
+      "value": "停止服务"
+    },
+    {
+      "name": "tray_btn_refresh",
+      "value": "刷新状态"
+    },
+    {
+      "name": "tray_btn_exit",
+      "value": "退出"
+    },
+    {
+      "name": "tray_msg_starting",
+      "value": "正在启动服务…"
+    },
+    {
+      "name": "tray_msg_stopping",
+      "value": "正在停止服务…"
+    },
+    {
+      "name": "tray_msg_exiting",
+      "value": "正在退出…"
+    },
+    {
+      "name": "tray_err_ctx",
+      "value": "应用上下文不可用"
+    },
+    {
+      "name": "tray_err_op_prefix",
+      "value": "操作失败："
+    },
+    {
+      "name": "tray_updated_prefix",
+      "value": "更新于 "
+    },
+    {
+      "name": "tray_dlg_exit_title",
+      "value": "退出应用"
+    },
+    {
+      "name": "tray_dlg_exit_msg",
+      "value": "退出后将停止 WebDAV 服务并移除托盘图标，确定退出吗？"
+    },
+    {
+      "name": "tray_dlg_stop_title",
+      "value": "停止服务"
+    },
+    {
+      "name": "tray_dlg_stop_msg",
+      "value": "停止后将无法访问 WebDAV 与管理页，确定停止吗？"
+    },
+    {
+      "name": "tray_menu_open_admin",
+      "value": "打开管理页"
+    },
+    {
+      "name": "tray_menu_start",
+      "value": "启动服务"
+    },
+    {
+      "name": "tray_menu_stop",
+      "value": "停止服务"
+    },
+    {
+      "name": "tray_menu_refresh",
+      "value": "刷新状态"
+    },
+    {
+      "name": "tray_hover_running",
+      "value": "服务运行中 · 127.0.0.1:1910"
+    },
+    {
+      "name": "tray_hover_stopped",
+      "value": "服务未运行 · 点击查看详情"
+    },
+    {
+      "name": "tray_quick_title",
+      "value": "云坞"
+    },
+    {
+      "name": "toast_close_hint",
+      "value": "已最小化到托盘，服务继续在后台运行；右键托盘图标可退出"
+    },
+    {
+      "name": "settings_autostart_label",
+      "value": "开机自启（系统设置）"
+    },
+    {
+      "name": "settings_autostart_status_on",
+      "value": "已开启"
+    },
+    {
+      "name": "settings_autostart_status_off",
+      "value": "未开启"
+    },
+    {
+      "name": "settings_autostart_status_unsupported",
+      "value": "当前设备不支持"
+    },
+    {
+      "name": "settings_autostart_status_unknown",
+      "value": "状态未知"
+    },
+    {
+      "name": "settings_autostart_open",
+      "value": "前往设置"
+    },
+    {
+      "name": "settings_autostart_open_fail",
+      "value": "无法打开系统设置页面"
+    },
+    {
+      "name": "web_back",
+      "value": "返回"
+    },
+    {
+      "name": "web_forward",
+      "value": "前进"
+    },
+    {
+      "name": "web_reload",
+      "value": "刷新页面"
+    },
+    {
+      "name": "web_home",
+      "value": "管理首页"
+    },
+    {
+      "name": "stage_not_started",
+      "value": "未开始"
+    },
+    {
+      "name": "stage_runtime_ready",
+      "value": "运行环境就绪"
+    },
+    {
+      "name": "stage_read_runtime",
+      "value": "读取内置运行环境"
+    },
+    {
+      "name": "stage_write_sandbox",
+      "value": "准备运行环境"
+    },
+    {
+      "name": "stage_extract_runtime",
+      "value": "解压运行环境"
+    },
+    {
+      "name": "stage_write_marker",
+      "value": "完成环境准备"
+    },
+    {
+      "name": "stage_extract_done",
+      "value": "运行环境就绪"
+    },
+    {
+      "name": "stage_extract_failed",
+      "value": "环境准备失败"
+    },
+    {
+      "name": "stage_start_timeout",
+      "value": "启动超时"
+    },
+    {
+      "name": "stage_starting",
+      "value": "正在启动"
+    },
+    {
+      "name": "stage_already_running",
+      "value": "服务已在运行"
+    },
+    {
+      "name": "stage_node_missing",
+      "value": "运行环境缺失"
+    },
+    {
+      "name": "stage_launch_node",
+      "value": "启动服务进程"
+    },
+    {
+      "name": "stage_exec_failed",
+      "value": "启动失败"
+    },
+    {
+      "name": "stage_started_wait_port",
+      "value": "服务启动中，等待就绪"
+    },
+    {
+      "name": "stage_start_failed",
+      "value": "启动失败"
+    },
+    {
+      "name": "stage_started_port_ready",
+      "value": "服务已就绪"
+    },
+    {
+      "name": "stage_start_exception",
+      "value": "启动异常"
+    },
+    {
+      "name": "stage_stopped",
+      "value": "服务已停止"
+    },
+    {
+      "name": "err_password_length",
+      "value": "密码长度需为 4~32 位"
+    },
+    {
+      "name": "err_password_chars",
+      "value": "密码不能包含空格或控制字符"
+    },
+    {
+      "name": "err_write_secrets",
+      "value": "写入凭证文件失败"
+    },
+    {
+      "name": "err_password_saved_restart_failed",
+      "value": "密码已保存，但重启服务失败：%s"
+    },
+    {
+      "name": "err_file_too_large",
+      "value": "文件过大（%s 字节）"
+    },
+    {
+      "name": "err_read_file",
+      "value": "无法读取文件"
+    },
+    {
+      "name": "err_write_file",
+      "value": "无法写入文件"
+    },
+    {
+      "name": "err_runtime_not_ready",
+      "value": "运行环境未就绪"
+    },
+    {
+      "name": "err_node_not_found",
+      "value": "运行环境缺失，请重新安装应用"
+    },
+    {
+      "name": "err_native",
+      "value": "服务启动失败：%s"
+    },
+    {
+      "name": "err_port_not_ready",
+      "value": "服务未能就绪，请重试；日志：%s"
+    },
+    {
+      "name": "err_start_timeout",
+      "value": "启动超时，请重试（%s）"
+    },
+    {
+      "name": "err_start_exception",
+      "value": "启动失败：%s"
+    },
+    {
+      "name": "err_ensure_runtime",
+      "value": "环境准备失败：%s"
+    },
+    {
+      "name": "diag_version",
+      "value": "版本: %s (%s)"
+    },
+    {
+      "name": "diag_stage",
+      "value": "阶段: %s"
+    },
+    {
+      "name": "diag_none",
+      "value": "(无)"
+    },
+    {
+      "name": "diag_log_tail",
+      "value": "最近日志："
+    },
+    {
+      "name": "diag_empty",
+      "value": "（无）"
+    },
+    {
+      "name": "err_context_not_ready",
+      "value": "应用暂未就绪"
+    },
+    {
+      "name": "msg_save_cancelled",
+      "value": "已取消保存"
+    },
+    {
+      "name": "msg_pick_cancelled",
+      "value": "已取消选择"
+    },
+    {
+      "name": "msg_pick_hint_suffix",
+      "value": "（可改用文本框粘贴配置内容）"
+    },
+    {
+      "name": "settings_license",
+      "value": "开源代码许可"
+    },
+    {
+      "name": "settings_license_value",
+      "value": "GNU AGPL-3.0"
+    },
+    {
+      "name": "settings_upstream",
+      "value": "上游项目"
+    },
+    {
+      "name": "settings_upstream_value",
+      "value": "RzdPai/Huawei_Cloud_Webdav"
+    },
+    {
+      "name": "settings_source_hint",
+      "value": "基于开源项目构建，遵循 AGPL-3.0 协议"
+    },
+    {
+      "name": "settings_section_security",
+      "value": "高级安全"
+    },
+    {
+      "name": "settings_huks_label",
+      "value": "配置加密"
+    },
+    {
+      "name": "settings_huks_state_on",
+      "value": "已开启（系统密钥库加密）"
+    },
+    {
+      "name": "settings_huks_state_off",
+      "value": "未开启（默认存储）"
+    },
+    {
+      "name": "settings_huks_hint",
+      "value": "开启后本机配置由系统密钥库加密保存；导出与复制仍为明文，请妥善保管。"
+    },
+    {
+      "name": "dlg_huks_title",
+      "value": "切换配置加密"
+    },
+    {
+      "name": "dlg_huks_msg",
+      "value": "切换时需短暂停止服务并迁移配置，期间 WebDAV 不可用；失败会自动恢复原状。是否继续？"
+    },
+    {
+      "name": "huks_switch_busy",
+      "value": "正在迁移配置，请稍候…"
+    },
+    {
+      "name": "huks_switch_on_ok",
+      "value": "已开启配置加密，服务已重启"
+    },
+    {
+      "name": "huks_switch_off_ok",
+      "value": "已关闭配置加密，服务已重启"
+    },
+    {
+      "name": "huks_switch_failed",
+      "value": "切换失败，已保持原状态："
+    },
+    {
+      "name": "err_huks_unavailable",
+      "value": "本机不支持配置加密，已保持默认存储"
+    },
+    {
+      "name": "settings_ack",
+      "value": "致谢"
+    },
+    {
+      "name": "settings_ack_value",
+      "value": "RzdPai/Huawei_Cloud_Webdav"
+    },
+    {
+      "name": "settings_project",
+      "value": "项目地址"
+    },
+    {
+      "name": "settings_project_value",
+      "value": ""
+    },
+    {
+      "name": "settings_project_placeholder",
+      "value": "待发布"
+    },
+    {
+      "name": "settings_license_title",
+      "value": "开源代码许可"
+    },
+    {
+      "name": "settings_license_body",
+      "value": "本应用基于 RzdPai/Huawei_Cloud_Webdav（GNU AGPL-3.0）修改而来，完整开源许可声明、免责声明、版权声明及全部许可证全文可在上方滚动查看或复制。"
+    },
+    {
+      "name": "settings_license_copy",
+      "value": "复制许可全文"
+    },
+    {
+      "name": "settings_ack_title",
+      "value": "致谢"
+    },
+    {
+      "name": "settings_ack_body",
+      "value": "感谢上游项目 RzdPai/Huawei_Cloud_Webdav 及开源社区，以及 express、webdav-server 等依赖库作者。"
+    },
+    {
+      "name": "settings_ack_repo",
+      "value": "上游仓库"
+    },
+    {
+      "name": "settings_ack_open",
+      "value": "在浏览器打开"
+    },
+    {
+      "name": "settings_ack_copy",
+      "value": "复制地址"
+    },
+    {
+      "name": "settings_ack_open_fail",
+      "value": "无法打开浏览器，请手动复制地址"
+    },
+    {
+      "name": "settings_project_hint",
+      "value": "GitHub 为主站，Gitee / GitCode 为镜像；点击地址可在浏览器打开"},
+    {
+      "name": "settings_contact",
+      "value": "联系邮箱"
+    }
+  ]
+}
