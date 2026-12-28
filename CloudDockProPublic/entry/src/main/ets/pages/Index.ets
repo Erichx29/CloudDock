@@ -93,7 +93,8 @@ struct Index {
   private hostCtx: common.UIAbilityContext | undefined = undefined;
   /** 6.1.0：上游致谢仓库地址（外部浏览器打开） */
   private readonly upstreamRepoUrl: string = 'https://github.com/RzdPai/Huawei_Cloud_Webdav';
-  /** 6.1.2：已构建的开源仓库地址（Gitee / GitCode，点击可跳转外部浏览器） */
+  /** 6.1.4：开源仓库地址（GitHub 主站，Gitee / GitCode 镜像，点击可跳转外部浏览器） */
+  private readonly githubRepoUrl: string = 'https://github.com/Erichx29/CloudDock';
   private readonly giteeRepoUrl: string = 'https://gitee.com/Erichx29/CloudDock';
   private readonly gitcodeRepoUrl: string = 'https://gitcode.com/Eric_0129/CloudDock';
   /** 联系邮箱（点击可唤起系统邮件客户端） */
@@ -1938,12 +1939,40 @@ struct Index {
         .height(30)
         .alignItems(VerticalAlign.Center)
         Row() {
+        Row() {
+          Image($r('app.media.ic_github'))
+            .width(16)
+            .height(16)
+            .fillColor($r('app.color.text_secondary'))
+            .margin({ right: 8 })
+          Text('GitHub · 主站')
+            .fontSize($r('app.float.font_body'))
+            .fontColor($r('app.color.text_secondary'))
+          Blank()
+          Text(this.githubRepoUrl)
+            .fontSize($r('app.float.font_caption'))
+            .fontColor($r('app.color.brand_text'))
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .layoutWeight(1)
+            .textAlign(TextAlign.End)
+          Text('›')
+            .fontSize($r('app.float.font_subtitle'))
+            .fontColor($r('app.color.text_tertiary'))
+            .margin({ left: 6 })
+        }
+        .width('100%')
+        .height(40)
+        .alignItems(VerticalAlign.Center)
+        .onClick(() => {
+          this.openExternalUrl(this.githubRepoUrl);
+        })
           Image($r('app.media.ic_gitee'))
             .width(16)
             .height(16)
             .fillColor($r('app.color.text_secondary'))
             .margin({ right: 8 })
-          Text('Gitee')
+          Text('Gitee · 镜像')
             .fontSize($r('app.float.font_body'))
             .fontColor($r('app.color.text_secondary'))
           Blank()
@@ -1971,7 +2000,7 @@ struct Index {
             .height(16)
             .fillColor($r('app.color.text_secondary'))
             .margin({ right: 8 })
-          Text('GitCode')
+          Text('GitCode · 镜像')
             .fontSize($r('app.float.font_body'))
             .fontColor($r('app.color.text_secondary'))
           Blank()
