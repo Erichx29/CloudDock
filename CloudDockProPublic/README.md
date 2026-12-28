@@ -18,7 +18,7 @@
 - [快速开始](#快速开始)
 - [从外到内的使用引导](#从外到内的使用引导)
 - [应用运行原理](#应用运行原理)
-- [构建说明（二次开发者）](#构建说明二次开发者)
+- [构建说明](#构建说明)
 - [目录结构](#目录结构)
 - [开源许可与致谢](#开源许可与致谢)
 - [项目地址](#项目地址)
@@ -153,21 +153,13 @@ flowchart TB
 
 ---
 
-## 构建说明（二次开发者）
+## 构建说明
 
-本仓库为可独立构建的 HarmonyOS（ArkTS + NAPI C++）工程，二次开发者可按以下步骤自行构建：
+本仓库为可独立构建的 HarmonyOS（ArkTS + NAPI C++）工程，直接用 DevEco Studio 打开本目录，配置 HarmonyOS SDK 与自己的签名材料后即可编译生成 HAP。
 
-```bash
-# 1. 用 DevEco Studio 打开本目录，配置 HarmonyOS SDK / hvigorw 与自己的签名材料
-# 2. 安装 WebDAV 运行依赖（仓库不含 node_modules，按依赖清单安装）
-(cd webdav-src && npm install)
-# 3. 重新打包 WebDAV 运行资产
-python3 tools/pack_webdav.py
-# 4. 运行打包、静态检查、Node 单测与运行期冒烟检查
-python3 tools/run_all_checks.py
-```
+WebDAV 服务与本机管理后台的全部运行依赖（含 74 个第三方 npm 包）已随构建资产 `entry/src/main/resources/rawfile/webdav.zip` 一并打包提供，内置 Node.js 运行时 `entry/libs/arm64-v8a/node.so` 也随仓库提供，因此**无需单独安装 node_modules 或搭建 Node.js 环境**即可编译出可正常运行的 HAP。`webdav-src/` 为对应的后台源码，供二次开发者查阅与修改。
 
-> 工程内不含任何真实 OAuth Client Secret 或账号凭据；`webdav-src/lib/credentials.js` 的 `BUILTIN` 为空。内置 Node 运行时库 `entry/libs/arm64-v8a/node.so` 随仓库提供，其许可声明见 `OPEN_SOURCE_NOTICE.txt`。
+> 工程内不含任何真实 OAuth Client Secret 或账号凭据；`webdav-src/lib/credentials.js` 的 `BUILTIN` 为空。内置运行时的许可声明见 `OPEN_SOURCE_NOTICE.txt`。
 
 ---
 
@@ -179,8 +171,6 @@ python3 tools/run_all_checks.py
 | `entry/src/main/cpp/` | NAPI C++ 子进程拉起内置 Node 运行时 |
 | `entry/src/main/resources/rawfile/` | WebDAV 运行资产 `webdav.zip`、完整开源许可声明 `OPEN_SOURCE_NOTICE.txt` |
 | `webdav-src/` | WebDAV 服务、Web 管理后台与 Pro 网盘工具（衍生自上游并大幅扩展） |
-| `tools/` | 打包、发版检查与测试脚本 |
-| `tests/js/` | Node 单元测试 |
 | `docs/` | 使用说明、功能与版本说明、开源许可与致谢 |
 | `LICENSE` / `NOTICE` | AGPL-3.0 全文与上游来源/修改声明 |
 
