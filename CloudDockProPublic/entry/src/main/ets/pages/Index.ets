@@ -1939,7 +1939,6 @@ struct Index {
         .height(30)
         .alignItems(VerticalAlign.Center)
         Row() {
-        Row() {
           Image($r('app.media.ic_github'))
             .width(16)
             .height(16)
@@ -1967,6 +1966,7 @@ struct Index {
         .onClick(() => {
           this.openExternalUrl(this.githubRepoUrl);
         })
+        Row() {
           Image($r('app.media.ic_gitee'))
             .width(16)
             .height(16)

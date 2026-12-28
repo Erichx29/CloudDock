@@ -404,7 +404,7 @@ test('4.2.0 admin page exposes refresh, drive tools and feature switches', async
   const bootRes = await fetch(base + '/api/bootstrap', { headers: { Cookie: cookie, 'X-CSRF-Token': csrf } });
   const boot = await bootRes.json();
   assert.equal(bootRes.status, 200);
-  assert.equal(boot.version, '6.1.5');
+  assert.equal(boot.version, '6.1.6');
   assert.equal(boot.features.recycleBin, true);
   assert.equal(boot.features.favorite, true);
   assert.equal(boot.features.readonlyAccounts, true);
@@ -439,7 +439,7 @@ test('4.2.0 admin page exposes refresh, drive tools and feature switches', async
   assert.equal(diagRes.status, 200);
   const diag = await diagRes.json();
   assert.equal(diag.ok, true);
-  assert.equal(diag.version, '6.1.5');
+  assert.equal(diag.version, '6.1.6');
   assert.equal(typeof diag.logs, 'string');
   const expRes = await fetch(base + '/api/diagnostics/logs/export', { headers: { Cookie: cookie } });
   assert.equal(expRes.status, 200);
