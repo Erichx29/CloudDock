@@ -60,7 +60,7 @@ function buildSandbox() {
     const s = String(url);
     if (s.indexOf('/api/i18n') !== -1) return jsonResp({});
     if (s.indexOf('/api/bootstrap') !== -1) {
-      return jsonResp({ running: true, users: [], summary: {}, config: {}, version: '6.1.4', features: {}, refreshSettings: {}, webdavSettings: {} });
+      return jsonResp({ running: true, users: [], summary: {}, config: {}, version: '6.1.5', features: {}, refreshSettings: {}, webdavSettings: {} });
     }
     if (s.indexOf('/api/summary') !== -1) return jsonResp({ userCount: 0, usedBytes: 0, totalBytes: 0, running: false });
     if (s.indexOf('/api/users') !== -1) return jsonResp([]);
