@@ -427,5 +427,8 @@
   "advanced_ack_repo": "Upstream repository",
   "advanced_project": "Project repository",
   "advanced_project_placeholder": "GitHub is the primary repository; Gitee and GitCode are mirrors. Click a link to open it in your browser",
-  "advanced_contact": "Contact email"
+  "advanced_contact": "Contact email",
+  "advanced_repo_github": "GitHub · Primary · Erichx29/CloudDock",
+  "advanced_repo_gitee": "Gitee · Mirror · Erichx29/CloudDock",
+  "advanced_repo_gitcode": "GitCode · Mirror · Eric_0129/CloudDock"
 }
