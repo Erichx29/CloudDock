@@ -870,10 +870,23 @@
     },
     {
       "name": "settings_project_hint",
-      "value": "GitHub 为主站，Gitee / GitCode 为镜像；点击地址可在浏览器打开"},
+      "value": "GitHub 为主站，Gitee / GitCode 为镜像；点击地址可在浏览器打开"
+    },
     {
       "name": "settings_contact",
       "value": "联系邮箱"
+    },
+    {
+      "name": "settings_repo_github",
+      "value": "GitHub · 主站"
+    },
+    {
+      "name": "settings_repo_gitee",
+      "value": "Gitee · 镜像"
+    },
+    {
+      "name": "settings_repo_gitcode",
+      "value": "GitCode · 镜像"
     }
   ]
 }

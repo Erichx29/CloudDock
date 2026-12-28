@@ -870,10 +870,23 @@
     },
     {
       "name": "settings_project_hint",
-      "value": "Primary on GitHub, mirrors on Gitee and GitCode; tap a link to open it in your browser"},
+      "value": "Primary on GitHub, mirrors on Gitee and GitCode; tap a link to open it in your browser"
+    },
     {
       "name": "settings_contact",
       "value": "Contact email"
+    },
+    {
+      "name": "settings_repo_github",
+      "value": "GitHub · Primary"
+    },
+    {
+      "name": "settings_repo_gitee",
+      "value": "Gitee · Mirror"
+    },
+    {
+      "name": "settings_repo_gitcode",
+      "value": "GitCode · Mirror"
     }
   ]
 }

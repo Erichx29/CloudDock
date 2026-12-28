@@ -205,5 +205,8 @@
   "advanced_ack_repo": "上游仓库",
   "advanced_project": "项目地址",
   "advanced_project_placeholder": "GitHub 为主站，Gitee / GitCode 为镜像，点击地址可在浏览器打开",
-  "advanced_contact": "联系邮箱"
+  "advanced_contact": "联系邮箱",
+  "advanced_repo_github": "GitHub · 主站 · Erichx29/CloudDock",
+  "advanced_repo_gitee": "Gitee · 镜像 · Erichx29/CloudDock",
+  "advanced_repo_gitcode": "GitCode · 镜像 · Eric_0129/CloudDock"
 }
