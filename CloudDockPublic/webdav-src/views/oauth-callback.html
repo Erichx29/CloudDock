@@ -1,0 +1,15 @@
+{{{head}}}
+<main class="oauth-callback-page">
+  <section class="oauth-callback-card" aria-labelledby="oauthCbTitle">
+    <p class="eyebrow">{{app_title}}</p>
+    <h1 id="oauthCbTitle" class="oauth-callback-title">{{oauth_cb_title}}</h1>
+    <p class="muted small">{{oauth_cb_desc}}</p>
+    <p id="cbResult" class="oauth-callback-result" role="status" aria-live="polite" data-msg-missing="{{oauth_cb_missing}}" data-msg-error="{{oauth_cb_error}}"></p>
+    <textarea id="cbCode" class="oauth-callback-code hidden" readonly rows="3" spellcheck="false" aria-label="{{oauth_cb_code_label}}"></textarea>
+    <div class="oauth-callback-actions">
+      <button id="cbCopy" class="btn btn-primary hidden" type="button" data-label-copied="{{oauth_cb_copied}}" data-label-fail="{{oauth_cb_copy_fail}}">{{oauth_cb_copy}}</button>
+      <button id="cbBack" class="btn btn-ghost hidden" type="button">{{oauth_cb_back}}</button>
+    </div>
+  </section>
+</main>
+{{{footer}}}

@@ -1,0 +1,265 @@
+[2026-12-27T15:17:55.123Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:17:55.648Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:17:55.760Z] storage mode: standard
+[2026-12-27T15:17:55.820Z] storage mode: standard
+[2026-12-27T15:17:55.862Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-OGbLiA/users.json.20261227-231755.bak
+[2026-12-27T15:17:55.872Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:17:55.918Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:17:55.968Z] storage mode: standard
+[2026-12-27T15:17:55.979Z] storage mode: standard
+[2026-12-27T15:17:55.984Z] storage mode: standard
+[2026-12-27T15:17:56.070Z] storage mode: standard (public edition)
+[2026-12-27T15:17:56.095Z] storage mode: standard
+[2026-12-27T15:18:09.041Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:18:17.401Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:18:18.097Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:18:18.361Z] storage mode: standard
+[2026-12-27T15:18:18.456Z] storage mode: standard
+[2026-12-27T15:18:18.486Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-DNGbjh/users.json.20261227-231818.bak
+[2026-12-27T15:18:18.510Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:18:18.524Z] storage mode: standard
+[2026-12-27T15:18:18.541Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:18:18.543Z] storage mode: standard
+[2026-12-27T15:18:18.547Z] storage mode: standard
+[2026-12-27T15:18:18.614Z] storage mode: standard (public edition)
+[2026-12-27T15:18:18.618Z] storage mode: standard
+[2026-12-27T15:18:25.842Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:18:26.313Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:18:26.573Z] storage mode: standard
+[2026-12-27T15:18:26.596Z] storage mode: standard
+[2026-12-27T15:18:26.602Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-AgClKm/users.json.20261227-231826.bak
+[2026-12-27T15:18:26.618Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:18:26.646Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:18:26.677Z] storage mode: standard
+[2026-12-27T15:18:26.682Z] storage mode: standard
+[2026-12-27T15:18:26.698Z] storage mode: standard
+[2026-12-27T15:18:26.736Z] storage mode: standard
+[2026-12-27T15:18:26.785Z] storage mode: standard (public edition)
+[2026-12-27T15:18:36.004Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:18:36.544Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:18:36.845Z] storage mode: standard
+[2026-12-27T15:18:36.867Z] storage mode: standard
+[2026-12-27T15:18:36.912Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-EBhChF/users.json.20261227-231836.bak
+[2026-12-27T15:18:36.937Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:18:36.957Z] storage mode: standard
+[2026-12-27T15:18:36.999Z] storage mode: standard
+[2026-12-27T15:18:37.009Z] storage mode: standard
+[2026-12-27T15:18:37.039Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:18:37.063Z] storage mode: standard (public edition)
+[2026-12-27T15:18:37.082Z] storage mode: standard
+[2026-12-27T15:18:45.660Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:18:46.168Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:18:46.627Z] storage mode: standard
+[2026-12-27T15:18:46.636Z] storage mode: standard
+[2026-12-27T15:18:46.657Z] storage mode: standard
+[2026-12-27T15:18:46.677Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-gCgAep/users.json.20261227-231846.bak
+[2026-12-27T15:18:46.677Z] storage mode: standard
+[2026-12-27T15:18:46.692Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:18:46.737Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:18:46.765Z] storage mode: standard
+[2026-12-27T15:18:46.784Z] storage mode: standard (public edition)
+[2026-12-27T15:18:46.789Z] storage mode: standard
+[2026-12-27T15:20:47.256Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:20:47.764Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:20:48.066Z] storage mode: standard
+[2026-12-27T15:20:48.101Z] storage mode: standard
+[2026-12-27T15:20:48.113Z] storage mode: standard
+[2026-12-27T15:20:48.131Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-flaNif/users.json.20261227-232048.bak
+[2026-12-27T15:20:48.137Z] storage mode: standard
+[2026-12-27T15:20:48.143Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:20:48.149Z] storage mode: standard
+[2026-12-27T15:20:48.171Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:20:48.176Z] storage mode: standard
+[2026-12-27T15:20:48.186Z] storage mode: standard (public edition)
+[2026-12-27T15:55:56.433Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:55:56.954Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:55:57.189Z] storage mode: standard
+[2026-12-27T15:55:57.270Z] storage mode: standard
+[2026-12-27T15:55:57.299Z] storage mode: standard
+[2026-12-27T15:55:57.304Z] storage mode: standard
+[2026-12-27T15:55:57.308Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-obcmPO/users.json.20261227-235557.bak
+[2026-12-27T15:55:57.320Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:55:57.328Z] storage mode: standard
+[2026-12-27T15:55:57.352Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:55:57.356Z] storage mode: standard
+[2026-12-27T15:55:57.357Z] storage mode: standard (public edition)
+[2026-12-27T15:56:20.217Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:56:20.770Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:56:21.000Z] storage mode: standard
+[2026-12-27T15:56:21.001Z] storage mode: standard
+[2026-12-27T15:56:21.034Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-GbIELJ/users.json.20261227-235621.bak
+[2026-12-27T15:56:21.036Z] storage mode: standard
+[2026-12-27T15:56:21.045Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:56:21.071Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:56:21.084Z] storage mode: standard
+[2026-12-27T15:56:21.086Z] storage mode: standard
+[2026-12-27T15:56:21.138Z] storage mode: standard (public edition)
+[2026-12-27T15:56:21.148Z] storage mode: standard
+[2026-12-27T15:56:42.641Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:56:43.172Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:56:43.385Z] storage mode: standard
+[2026-12-27T15:56:43.390Z] storage mode: standard
+[2026-12-27T15:56:43.416Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-CPlLEh/users.json.20261227-235643.bak
+[2026-12-27T15:56:43.429Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:56:43.449Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:56:43.469Z] storage mode: standard
+[2026-12-27T15:56:43.490Z] storage mode: standard
+[2026-12-27T15:56:43.490Z] storage mode: standard
+[2026-12-27T15:56:43.526Z] storage mode: standard
+[2026-12-27T15:56:43.530Z] storage mode: standard (public edition)
+[2026-12-27T15:57:14.720Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T15:57:15.161Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T15:57:15.435Z] storage mode: standard
+[2026-12-27T15:57:15.502Z] storage mode: standard
+[2026-12-27T15:57:15.545Z] storage mode: standard
+[2026-12-27T15:57:15.548Z] storage mode: standard
+[2026-12-27T15:57:15.564Z] storage mode: standard
+[2026-12-27T15:57:15.578Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-kGaPbn/users.json.20261227-235715.bak
+[2026-12-27T15:57:15.596Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:57:15.625Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T15:57:15.629Z] storage mode: standard
+[2026-12-27T15:57:15.652Z] storage mode: standard (public edition)
+[2026-12-27T17:21:48.520Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T17:21:48.802Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T17:21:49.111Z] storage mode: standard
+[2026-12-27T17:21:49.113Z] storage mode: standard
+[2026-12-27T17:21:49.128Z] storage mode: standard
+[2026-12-27T17:21:49.193Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-mOgCFo/users.json.20261228-012149.bak
+[2026-12-27T17:21:49.202Z] storage mode: standard
+[2026-12-27T17:21:49.237Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T17:21:49.248Z] storage mode: standard
+[2026-12-27T17:21:49.300Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T17:21:50.177Z] storage mode: standard (public edition)
+[2026-12-27T17:21:50.453Z] storage mode: standard
+[2026-12-27T17:24:21.045Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-27T17:24:21.403Z] OAuth callback rejected: invalid or expired state
+[2026-12-27T17:24:21.499Z] storage mode: standard
+[2026-12-27T17:24:21.576Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-hbOHGb/users.json.20261228-012421.bak
+[2026-12-27T17:24:21.627Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T17:24:21.626Z] storage mode: standard
+[2026-12-27T17:24:21.702Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-27T17:24:21.731Z] storage mode: standard
+[2026-12-27T17:24:21.741Z] storage mode: standard
+[2026-12-27T17:24:21.742Z] storage mode: standard
+[2026-12-27T17:24:23.019Z] storage mode: standard (public edition)
+[2026-12-27T17:24:23.031Z] storage mode: standard
+[2026-12-28T07:23:40.732Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T07:23:41.228Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T07:23:41.489Z] storage mode: standard
+[2026-12-28T07:23:41.540Z] storage mode: standard
+[2026-12-28T07:23:41.558Z] storage mode: standard
+[2026-12-28T07:23:41.562Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-BfPGCo/users.json.20261228-152341.bak
+[2026-12-28T07:23:41.576Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:23:41.579Z] storage mode: standard
+[2026-12-28T07:23:41.584Z] storage mode: standard
+[2026-12-28T07:23:41.598Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:23:41.633Z] storage mode: standard
+[2026-12-28T07:23:41.636Z] storage mode: standard (public edition)
+[2026-12-28T07:54:29.155Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T07:54:29.703Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T07:54:29.885Z] storage mode: standard
+[2026-12-28T07:54:29.993Z] storage mode: standard
+[2026-12-28T07:54:30.038Z] storage mode: standard
+[2026-12-28T07:54:30.098Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-HlejOA/users.json.20261228-155430.bak
+[2026-12-28T07:54:30.097Z] storage mode: standard
+[2026-12-28T07:54:30.129Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:54:30.212Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:54:30.216Z] storage mode: standard
+[2026-12-28T07:54:30.237Z] storage mode: standard (public edition)
+[2026-12-28T07:54:30.262Z] storage mode: standard
+[2026-12-28T07:55:02.112Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T07:55:02.519Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T07:55:02.946Z] storage mode: standard
+[2026-12-28T07:55:02.979Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-MfoKEo/users.json.20261228-155502.bak
+[2026-12-28T07:55:02.979Z] storage mode: standard
+[2026-12-28T07:55:02.982Z] storage mode: standard
+[2026-12-28T07:55:03.003Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:55:03.110Z] storage mode: standard
+[2026-12-28T07:55:03.123Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:55:03.151Z] storage mode: standard (public edition)
+[2026-12-28T07:55:03.163Z] storage mode: standard
+[2026-12-28T07:55:03.188Z] storage mode: standard
+[2026-12-28T07:56:18.374Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T07:56:18.997Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T07:56:19.236Z] storage mode: standard
+[2026-12-28T07:56:19.279Z] storage mode: standard
+[2026-12-28T07:56:19.292Z] storage mode: standard
+[2026-12-28T07:56:19.298Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-LgMIiN/users.json.20261228-155619.bak
+[2026-12-28T07:56:19.316Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:56:19.315Z] storage mode: standard
+[2026-12-28T07:56:19.331Z] storage mode: standard
+[2026-12-28T07:56:19.402Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:56:19.408Z] storage mode: standard (public edition)
+[2026-12-28T07:56:19.415Z] storage mode: standard
+[2026-12-28T07:58:50.629Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T07:58:50.999Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T07:58:51.530Z] storage mode: standard
+[2026-12-28T07:58:51.596Z] storage mode: standard
+[2026-12-28T07:58:51.643Z] storage mode: standard
+[2026-12-28T07:58:51.663Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-adfkIF/users.json.20261228-155851.bak
+[2026-12-28T07:58:51.737Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:58:51.731Z] storage mode: standard
+[2026-12-28T07:58:51.763Z] storage mode: standard
+[2026-12-28T07:58:51.847Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T07:58:52.951Z] storage mode: standard (public edition)
+[2026-12-28T07:58:52.971Z] storage mode: standard
+[2026-12-28T08:00:51.763Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T08:00:52.249Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T08:00:52.643Z] storage mode: standard
+[2026-12-28T08:00:52.648Z] storage mode: standard
+[2026-12-28T08:00:52.651Z] storage mode: standard
+[2026-12-28T08:00:52.685Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-HMIHhP/users.json.20261228-160052.bak
+[2026-12-28T08:00:52.692Z] storage mode: standard
+[2026-12-28T08:00:52.693Z] storage mode: standard
+[2026-12-28T08:00:52.703Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:00:52.732Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:00:52.731Z] storage mode: standard
+[2026-12-28T08:00:52.745Z] storage mode: standard (public edition)
+[2026-12-28T08:31:25.414Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T08:31:25.946Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T08:31:26.199Z] storage mode: standard
+[2026-12-28T08:31:26.232Z] storage mode: standard
+[2026-12-28T08:31:26.262Z] storage mode: standard
+[2026-12-28T08:31:26.286Z] storage mode: standard
+[2026-12-28T08:31:26.296Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-MEDkLN/users.json.20261228-163126.bak
+[2026-12-28T08:31:26.299Z] storage mode: standard
+[2026-12-28T08:31:26.310Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:31:26.333Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:31:26.348Z] storage mode: standard (public edition)
+[2026-12-28T08:31:26.349Z] storage mode: standard
+[2026-12-28T08:42:17.214Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T08:42:17.639Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T08:42:17.784Z] storage mode: standard
+[2026-12-28T08:42:17.934Z] storage mode: standard
+[2026-12-28T08:42:17.989Z] storage mode: standard
+[2026-12-28T08:42:18.002Z] storage mode: standard
+[2026-12-28T08:42:18.003Z] storage mode: standard
+[2026-12-28T08:42:18.046Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-NgPeie/users.json.20261228-164218.bak
+[2026-12-28T08:42:18.106Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:42:18.240Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:42:19.305Z] storage mode: standard (public edition)
+[2026-12-28T08:42:19.314Z] storage mode: standard
+[2026-12-28T08:44:52.469Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T08:44:53.082Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T08:44:53.112Z] storage mode: standard
+[2026-12-28T08:44:53.179Z] storage mode: standard
+[2026-12-28T08:44:53.209Z] storage mode: standard
+[2026-12-28T08:44:53.211Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-efcdAC/users.json.20261228-164453.bak
+[2026-12-28T08:44:53.224Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:44:53.251Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:44:53.276Z] storage mode: standard
+[2026-12-28T08:44:53.312Z] storage mode: standard
+[2026-12-28T08:44:53.349Z] storage mode: standard
+[2026-12-28T08:44:53.362Z] storage mode: standard (public edition)
+[2026-12-28T08:47:07.848Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T08:47:08.388Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T08:47:08.574Z] storage mode: standard
+[2026-12-28T08:47:08.684Z] storage mode: standard
+[2026-12-28T08:47:08.710Z] storage mode: standard
+[2026-12-28T08:47:08.713Z] storage mode: standard
+[2026-12-28T08:47:08.718Z] storage mode: standard
+[2026-12-28T08:47:08.729Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-GGKhOm/users.json.20261228-164708.bak
+[2026-12-28T08:47:08.745Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T08:47:08.797Z] storage mode: standard
+[2026-12-28T08:47:08.804Z] storage mode: standard (public edition)
+[2026-12-28T08:47:08.872Z] 配置来自更高版本 version=9，进入只读保护
