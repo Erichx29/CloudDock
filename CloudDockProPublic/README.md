@@ -1,14 +1,15 @@
 # 云坞Pro公开版（CloudDock Pro Public）for HarmonyOS
 
-> 版本 `6.1.6 / 6001006` ｜ 协议 **GNU AGPL-3.0** ｜ 自建凭据（BYO）
+> 版本 `6.1.7 / 6001007` ｜ 协议 **GNU AGPL-3.0** ｜ 自建凭据（BYO）
 
 云坞Pro公开版是一款运行在 **HarmonyOS 电脑**上的华为云盘 WebDAV 客户端，属于云坞系列的**功能完整增强形态**。它把你自己的华为云盘映射为本机 WebDAV 服务，让文件管理器、剪辑软件、阅读器等支持 WebDAV 的应用直接访问云盘文件，同时提供功能丰富的本机管理页面，既管账号与配置，也能直接浏览云盘目录、在线预览、下载和整理文件。
 
-它只在你的电脑上运行，**不设自建服务器、不托管也不转存你的文件**，账号授权与配置仅保存在设备本机。
+它只在你的电脑上运行，**不设自建服务器、不托管也不转存你的文件**，账号授权与配置仅保存在设备本机；主动使用「下载 / 预览 / 用其他应用打开」时，文件会在本机沙箱 `downloads/` 临时暂存，最长 24 小时后自动清理。
 
 - **产品定位**：在基础 WebDAV 映射之上，提供一站式的云盘文件管理体验，适合既想挂载 WebDAV、又希望在管理页里直接预览、下载、搜索收藏、查看回收站与容量分析的用户；只需轻量挂载可选择 [云坞公开版](../CloudDockPublic/README.md)。
 - **凭据模式**：无内置凭据，BYO 默认开启，由你填写自己在华为 AGC 创建的应用凭据。
 - **默认端口**：WebDAV `1900`（局域网可访问） · 管理后台 `3000`（仅本机访问）。
+- **安全提示**：管理后台初始密码为 `admin123`，首次使用请立即修改；WebDAV 默认允许局域网访问，建议仅在可信网络中使用。
 
 ---
 
@@ -157,7 +158,7 @@ flowchart TB
 
 本仓库为可独立构建的 HarmonyOS（ArkTS + NAPI C++）工程，直接用 DevEco Studio 打开本目录，配置 HarmonyOS SDK 与自己的签名材料后即可编译生成 HAP。
 
-WebDAV 服务与本机管理后台的全部运行依赖（含 74 个第三方 npm 包）已随构建资产 `entry/src/main/resources/rawfile/webdav.zip` 一并打包提供，内置 Node.js 运行时 `entry/libs/arm64-v8a/node.so` 也随仓库提供，因此**无需单独安装 node_modules 或搭建 Node.js 环境**即可编译出可正常运行的 HAP。`webdav-src/` 为对应的后台源码，供二次开发者查阅与修改。
+WebDAV 服务与本机管理后台的全部运行依赖（含 74 个第三方 npm 包）已随构建资产 `entry/src/main/resources/rawfile/webdav.zip` 一并打包提供，内置 Node.js 运行时 `entry/libs/arm64-v8a/node.so` 也随仓库提供，因此**无需单独安装 node_modules 或搭建 Node.js 环境**即可编译出可正常运行的 HAP。`webdav-src/` 为对应的后台源码。若需修改后台逻辑，可在 `webdav-src/` 下执行 `npm install`（依赖版本由 `package.json` 与 `package-lock.json` 锁定），再运行 `python3 tools/pack_webdav.py` 重新生成 `webdav.zip`，最后用 DevEco Studio 编译即可。构建配置可参考 `build-profile.template.json5` 填写自己的签名材料；`entry/build-profile.json5` 已随仓库提供（含保留原生库符号的必要配置）。
 
 > 工程内不含任何真实 OAuth Client Secret 或账号凭据；`webdav-src/lib/credentials.js` 的 `BUILTIN` 为空。内置运行时的许可声明见 `OPEN_SOURCE_NOTICE.txt`。
 

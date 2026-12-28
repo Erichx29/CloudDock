@@ -1,5 +1,5 @@
 云坞Pro公开版（CloudDock Pro Public）· 公开版
-包名：com.eric.clouddock.pro.public ｜ 版本：6.1.6 / 6001006
+包名：com.eric.clouddock.pro.public ｜ 版本：6.1.7 / 6001007
 NOTICE / 版权与上游来源声明
 
 OPEN SOURCE PROJECT INFORMATION
@@ -50,6 +50,7 @@ HarmonyOS 托盘壳（ArkTS / NAPI C++ / 构建脚本）：
   - 6.1.5：前后端「项目地址」新增 GitHub 主站入口，Gitee / GitCode 标注为镜像，
     支持点击跳转；修复主站/镜像标签未走多语言文案的问题。
   - 6.1.6：修复应用内「项目地址」中 Gitee 镜像行错位显示的问题。
+  - 6.1.7：修复应用内「开源代码许可」中项目地址条目未同步的问题。
 
 上游派生文件头部保留英文修改声明与日期区间。完整对应源码
 （Corresponding Source）随本工程提供：entry/src/main/ets/、entry/src/main/cpp/、
@@ -63,7 +64,7 @@ entry/src/main/resources/、webdav-src/、tools/、tests/、AppScope/、build-pr
 若将本程序面向公众网络分发/部署，运营者须按 AGPL-3.0 第 13 条向所有
 通过网络与之交互的用户显著提供获取「对应源码」的机会（例如公开源码
 仓库地址）。应用设置「关于」与后端管理页「关于」区已提供开源代码许可
-弹窗、致谢与上游仓库地址（外部浏览器打开）；项目地址条目待上架后填入。
+弹窗、致谢与上游仓库地址（外部浏览器打开）与项目地址条目。
 
 ======================================================================
 4. 第三方依赖许可证
@@ -80,7 +81,10 @@ docs/开源许可与致谢.md。
 ======================================================================
 致谢：RzdPai/Huawei_Cloud_Webdav（https://github.com/RzdPai/Huawei_Cloud_Webdav）
 及 express、webdav-server 等开源依赖作者。
-项目地址：暂留空，后续将于 GitHub、Gitee、GitCode 同步开源。
+项目地址：
+  GitHub（主站）：https://github.com/Erichx29/CloudDock
+  Gitee（镜像）：https://gitee.com/Erichx29/CloudDock
+  GitCode（镜像）：https://gitcode.com/Eric_0129/CloudDock
 
 ======================================================================
 6. 其他
