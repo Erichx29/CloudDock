@@ -1,0 +1,592 @@
+{{{head}}}
+<header class="topbar">
+  <div class="topbar-brand">
+    <img class="brand-mark" src="/static/assets/hero_cloud.svg" alt="" aria-hidden="true">
+    <div>
+      <p class="eyebrow">{{app_title}}</p>
+      <strong>{{page_title_admin}}</strong>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button id="restoreCardsBtn" class="btn btn-secondary btn-small hidden" type="button">{{advanced_restore_cards}}</button>
+    <span id="servicePill" class="pill pill-neutral" role="status" aria-live="polite">{{service_loading}}</span>
+    <button id="adminLangSwitch" class="btn btn-ghost btn-small" type="button" data-next-lang="{{altLang}}">{{topbar_lang_switch}}</button>
+    <button id="logoutBtn" class="btn btn-ghost btn-small" type="button">{{topbar_logout}}</button>
+  </div>
+</header>
+
+<main class="container">
+  <section id="serviceCard" class="card" aria-labelledby="serviceTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="serviceTitle">{{service_title}}</h2>
+        <p class="muted">{{service_status_label}}</p>
+      </div>
+      <div class="actions">
+        <button id="startBtn" class="btn btn-primary" type="button">{{service_start}}</button>
+        <button id="stopBtn" class="btn btn-danger" type="button">{{service_stop}}</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="address-box">
+        <span class="muted small">{{service_local_label}}</span>
+        <strong id="localAddress">127.0.0.1:1900</strong>
+        <button id="copyLocalBtn" class="btn btn-ghost btn-small" type="button" data-copy="http://127.0.0.1:1900">{{service_copy}}</button>
+      </div>
+      <div class="address-box">
+        <span class="muted small">{{service_lan_label}}</span>
+        <strong id="lanAddress">--</strong>
+        <button id="copyLanBtn" class="btn btn-ghost btn-small" type="button">{{service_copy}}</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="storageCard" class="card" aria-labelledby="storageTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="storageTitle">{{storage_title}}</h2>
+        <p class="muted small">{{storage_last_refresh}}：<span id="lastRefresh">--</span> · {{storage_next_refresh}}：<span id="nextRefresh">--</span></p>
+      </div>
+      <button id="refreshAllBtn" class="btn btn-secondary" type="button">{{storage_refresh_all}}</button>
+    </div>
+    <div class="refresh-panel">
+      <div class="refresh-settings">
+        <label class="check-row" for="autoRefreshToggle"><input id="autoRefreshToggle" type="checkbox"> <span>{{refresh_auto_label}}</span></label>
+        <label class="check-row" for="refreshIntervalSelect"><span class="muted small">{{refresh_interval_label}}</span>
+          <select id="refreshIntervalSelect"></select>
+        </label>
+      </div>
+      <p class="muted small">{{storage_refresh_note}}</p>
+      <div id="refreshProgress" class="refresh-progress hidden" aria-live="polite">
+        <progress id="refreshProgressBar" max="100" value="0"></progress>
+        <span id="refreshProgressText" class="muted small"></span>
+      </div>
+      <div id="refreshResults" class="result-list hidden" aria-live="polite"></div>
+    </div>
+    <div class="storage-layout">
+      <div id="storageRingWrap" class="ring-wrap" role="progressbar" aria-label="{{aria_storage_progress}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg id="storageRing" viewBox="0 0 100 100" class="ring" aria-hidden="true">
+          <circle class="ring-track" cx="50" cy="50" r="42"></circle>
+          <circle id="storageRingValue" class="ring-value" cx="50" cy="50" r="42"></circle>
+        </svg>
+        <div class="ring-label"><strong id="storagePercent">0%</strong></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="muted small">{{storage_accounts}}</span><strong id="storageAccounts">0</strong></div>
+        <div class="stat"><span class="muted small">{{storage_used}}</span><strong id="storageUsed">0 B</strong></div>
+        <div class="stat"><span class="muted small">{{storage_total}}</span><strong id="storageTotal">0 B</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="accountsCard" class="card" aria-labelledby="accountsTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="accountsTitle">{{accounts_title}}</h2>
+        <p class="muted small">{{accounts_subtitle}}</p>
+      </div>
+      <span id="readOnlyBadge" class="badge badge-missing hidden">{{account_readonly}}</span>
+    </div>
+    <div id="tokenBanner" class="token-banner hidden" role="status" aria-live="polite">
+      <span id="tokenBannerText"></span>
+      <div class="token-banner-actions">
+        <button id="tokenBannerRefresh" class="btn btn-secondary btn-small" type="button">{{token_banner_refresh}}</button>
+        <button id="tokenBannerClose" class="btn btn-ghost btn-small token-banner-close" type="button" aria-label="{{common_close}}">×</button>
+      </div>
+    </div>
+    <div id="accountEmpty" class="empty-state hidden">
+      <img class="empty-illustration" src="/static/assets/empty_accounts.svg" alt="" aria-hidden="true">
+      <strong>{{accounts_empty_title}}</strong>
+      <p class="muted">{{accounts_empty_desc}}</p>
+    </div>
+    <div id="accountList" class="account-list"></div>
+    <div id="byoCredentialsPanel" class="feature-panel hidden">
+      <strong>{{byo_title}}</strong>
+      <p class="muted small">{{byo_desc}}</p>
+      <ol class="byo-steps muted small">
+        <li>{{byo_step_agc}}</li>
+        <li>{{byo_step_callback}}</li>
+        <li>{{byo_step_fill}}</li>
+      </ol>
+      <div class="byo-grid">
+        <div class="field">
+          <label for="byoClientId">{{byo_client_id}}</label>
+          <input id="byoClientId" type="text" autocomplete="off" inputmode="numeric" placeholder="{{byo_client_id_ph}}">
+        </div>
+        <div class="field">
+          <label for="byoClientSecret">{{byo_client_secret}}</label>
+          <input id="byoClientSecret" type="password" autocomplete="new-password" placeholder="{{byo_secret_keep}}">
+        </div>
+        <div class="field">
+          <label for="byoRedirectUri">{{byo_redirect_uri}}</label>
+          <input id="byoRedirectUri" type="text" autocomplete="off" value="http://127.0.0.1:53682/">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="byoSaveBtn" class="btn btn-secondary btn-small" type="button">{{byo_save}}</button>
+        <button id="byoResetBtn" class="btn btn-ghost btn-small" type="button">{{byo_reset}}</button>
+      </div>
+      <p id="byoMsg" class="inline-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="driveToolsCard" class="card" aria-labelledby="driveToolsTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="driveToolsTitle">{{drive_tools_title}}</h2>
+        <p class="muted small">{{drive_tools_desc}}</p>
+      </div>
+    </div>
+    <div class="drive-tabs-row">
+      <div id="driveTabs" class="segmented segmented-3" role="tablist" aria-label="{{drive_tabs_aria}}" data-active="analysis">
+        <span class="segmented-thumb" aria-hidden="true"></span>
+        <button class="segmented-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="analysisPanel" data-drive-tab="analysis">{{drive_tab_analysis}}</button>
+        <button class="segmented-btn" type="button" role="tab" aria-selected="false" aria-controls="foldersPanel" data-drive-tab="folders">{{drive_tab_folders}}</button>
+        <button class="segmented-btn" type="button" role="tab" aria-selected="false" aria-controls="searchPanel" data-drive-tab="search">{{drive_tab_search}}</button>
+      </div>
+      <button id="favoritesBtn" class="btn btn-ghost btn-icon drive-fav-entry" type="button" aria-label="{{drive_favorites_btn}}" title="{{drive_favorites_btn}}">
+        <svg class="heart-icon is-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+      </button>
+      <button id="recycleOpenBtn" class="btn btn-ghost btn-icon drive-recycle-entry" type="button" aria-label="{{drive_tab_recycle}}" title="{{drive_tab_recycle}}">
+        <svg class="trash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+      </button>
+    </div>
+    <div id="searchPanel" class="tab-panel hidden" role="tabpanel">
+      <div class="drive-toolbar">
+        <label class="check-row" for="searchUserSelect"><span class="muted small">{{drive_account_label}}</span>
+          <select id="searchUserSelect"></select>
+        </label>
+        <label class="check-row" for="searchFavoriteOnly"><input id="searchFavoriteOnly" type="checkbox"> <span>{{drive_search_favorite_only}}</span></label>
+      </div>
+      <div class="drive-search-grid">
+        <div class="field">
+          <label for="searchQuery">{{drive_search_query_label}}</label>
+          <input id="searchQuery" type="search" autocomplete="off" placeholder="{{drive_search_query_placeholder}}">
+        </div>
+        <div class="field">
+          <label for="searchType">{{drive_search_type_label}}</label>
+          <select id="searchType">
+            <option value="all">{{drive_search_type_all}}</option>
+            <option value="file">{{drive_search_type_file}}</option>
+            <option value="folder">{{drive_search_type_folder}}</option>
+            <option value="image">{{drive_search_type_image}}</option>
+            <option value="video">{{drive_search_type_video}}</option>
+            <option value="audio">{{drive_search_type_audio}}</option>
+            <option value="document">{{drive_search_type_document}}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="searchSort">{{drive_search_sort_label}}</label>
+          <select id="searchSort">
+            <option value="editedTime_desc">{{drive_search_sort_edited}}</option>
+            <option value="fileName_asc">{{drive_search_sort_name}}</option>
+            <option value="size_desc">{{drive_search_sort_size}}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="searchFrom">{{drive_search_from}}</label>
+          <input id="searchFrom" type="date">
+        </div>
+        <div class="field">
+          <label for="searchTo">{{drive_search_to}}</label>
+          <input id="searchTo" type="date">
+        </div>
+      </div>
+      <div class="search-actions-row">
+        <div class="action-group">
+          <span class="group-label">{{drive_search_group_query}}</span>
+          <button id="searchBtn" class="btn btn-primary btn-small" type="button">{{drive_search_btn}}</button>
+          <button id="selectAllBtn" class="btn btn-ghost btn-small" type="button">{{drive_select_all}}</button>
+          <span id="batchSelectedCount" class="muted small">{{drive_batch_selected}}：0</span>
+        </div>
+      </div>
+      <div id="batchBar" class="drive-batch-bar">
+        <div class="batch-group">
+          <span class="group-label">{{drive_batch_group_favorite}}</span>
+          <button id="batchFavoriteBtn" class="btn btn-ghost btn-small btn-with-icon" type="button" disabled>
+            <svg class="heart-icon is-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+            <span>{{drive_batch_favorite}}</span>
+          </button>
+          <button id="batchUnfavoriteBtn" class="btn btn-ghost btn-small btn-with-icon" type="button" disabled>
+            <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+            <span>{{drive_batch_unfavorite}}</span>
+          </button>
+        </div>
+        <div class="batch-group">
+          <span class="group-label">{{drive_batch_group_recycle}}</span>
+          <button id="batchRecycleBtn" class="btn btn-danger btn-small btn-with-icon" type="button" disabled>
+            <svg class="trash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+            <span>{{drive_batch_recycle}}</span>
+          </button>
+        </div>
+        <div class="batch-group">
+          <span class="group-label">{{drive_batch_group_delete}}</span>
+          <button id="batchDeleteBtn" class="btn btn-danger btn-small" type="button" disabled>{{drive_batch_delete}}</button>
+        </div>
+        <div class="batch-group">
+          <span class="group-label">{{drive_batch_group_download}}</span>
+          <button id="batchDownloadBtn" class="btn btn-secondary btn-small btn-with-icon" type="button" disabled>
+            <svg class="download-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19h14"></path></svg>
+            <span>{{drive_batch_download}}</span>
+          </button>
+        </div>
+      </div>
+      <div id="searchResults" class="result-list" aria-live="polite"></div>
+      <div id="searchPager" class="pager hidden" role="navigation" aria-label="{{drive_pager_aria}}"></div>
+    </div>
+    <div id="analysisPanel" class="tab-panel" role="tabpanel">
+      <div class="drive-toolbar">
+        <label class="check-row" for="analysisUserSelect"><span class="muted small">{{drive_account_label}}</span>
+          <select id="analysisUserSelect"></select>
+        </label>
+        <button id="analysisRunBtn" class="btn btn-secondary btn-small" type="button">{{drive_analysis_run}}</button>
+      </div>
+      <p class="muted small">{{drive_analysis_desc}}</p>
+      <p id="analysisAutoInfo" class="muted small" aria-live="polite"></p>
+      <div id="analysisProgress" class="refresh-progress hidden" aria-live="polite">
+        <div id="analysisProgressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="analysisProgressBar" class="progress-fill"></div>
+        </div>
+        <span id="analysisProgressText" class="muted small"></span>
+      </div>
+      <div id="analysisResults" class="analysis-sections analysis-dashboard" aria-live="polite">
+        <div id="analysisSummary" class="analysis-section analysis-summary hidden"></div>
+        <div id="analysisCategoriesSection" class="analysis-section hidden">
+          <div class="analysis-section-head">
+            <h3 class="analysis-section-title">{{drive_analysis_categories}}</h3>
+            <div class="analysis-sort" role="group" aria-label="{{drive_analysis_sort_aria}}">
+              <button id="analysisSortDesc" class="btn btn-small btn-ghost is-active" type="button" aria-pressed="true">{{drive_analysis_sort_desc}}</button>
+              <button id="analysisSortAsc" class="btn btn-small btn-ghost" type="button" aria-pressed="false">{{drive_analysis_sort_asc}}</button>
+            </div>
+          </div>
+          <div id="analysisDonut" class="analysis-donut"></div>
+        </div>
+        <div id="analysisLargestSection" class="analysis-section hidden">
+          <h3 class="analysis-section-title">{{drive_analysis_largest}}</h3>
+          <div id="analysisLargestList" class="result-list" aria-live="polite"></div>
+          <div id="analysisLargestPager" class="pager hidden" role="navigation" aria-label="{{drive_pager_aria}}"></div>
+        </div>
+      </div>
+    </div>
+    <div id="foldersPanel" class="tab-panel hidden" role="tabpanel">
+      <div class="drive-toolbar">
+        <label class="check-row" for="foldersUserSelect"><span class="muted small">{{drive_account_label}}</span>
+          <select id="foldersUserSelect"></select>
+        </label>
+        <button id="foldersRefreshBtn" class="btn btn-secondary btn-small" type="button">{{drive_folders_refresh}}</button>
+      </div>
+      <p class="muted small">{{drive_analysis_tree_desc}}</p>
+      <div id="foldersBatchBar" class="drive-batch-bar hidden">
+        <div class="batch-group">
+          <button id="foldersSelectAllBtn" class="btn btn-ghost btn-small" type="button">{{drive_select_all}}</button>
+          <span id="foldersSelectedCount" class="muted small">{{drive_batch_selected}}：0</span>
+        </div>
+        <div class="batch-group">
+          <span class="group-label">{{drive_batch_group_favorite}}</span>
+          <button id="foldersBatchFavoriteBtn" class="btn btn-ghost btn-small btn-with-icon" type="button" disabled>
+            <svg class="heart-icon is-filled" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+            <span>{{drive_batch_favorite}}</span>
+          </button>
+          <button id="foldersBatchUnfavoriteBtn" class="btn btn-ghost btn-small btn-with-icon" type="button" disabled>
+            <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+            <span>{{drive_batch_unfavorite}}</span>
+          </button>
+        </div>
+        <div class="batch-group">
+          <span class="group-label">{{drive_batch_group_recycle}}</span>
+          <button id="foldersBatchRecycleBtn" class="btn btn-danger btn-small btn-with-icon" type="button" disabled>
+            <svg class="trash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+            <span>{{drive_batch_recycle}}</span>
+          </button>
+          <button id="foldersBatchDeleteBtn" class="btn btn-danger btn-small" type="button" disabled>{{drive_batch_delete}}</button>
+        </div>
+        <div class="batch-group">
+          <span class="group-label">{{drive_batch_group_download}}</span>
+          <button id="foldersBatchDownloadBtn" class="btn btn-secondary btn-small btn-with-icon" type="button" disabled>
+            <svg class="download-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19h14"></path></svg>
+            <span>{{drive_batch_download}}</span>
+          </button>
+        </div>
+      </div>
+      <div id="folderTreeCard" class="folder-tree-panel">
+        <div id="analysisTreeSection" class="hidden">
+          <div id="analysisIndexNav" class="index-nav hidden">
+            <button id="analysisUpBtn" class="btn btn-ghost btn-small" type="button">{{drive_analysis_up}}</button>
+            <span id="analysisPath" class="index-path muted small"></span>
+          </div>
+          <div id="analysisTree" class="index-tree" aria-live="polite"></div>
+          <div id="analysisTreePager" class="pager hidden" role="navigation" aria-label="{{drive_pager_aria}}"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolsCard" class="card" aria-labelledby="toolsTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="toolsTitle">{{tools_title}}</h2>
+        <p class="muted small">{{tools_desc}}</p>
+      </div>
+    </div>
+    <div id="toolsTabs" class="segmented" role="tablist" aria-label="{{tools_tabs_aria}}" data-active="add">
+      <span class="segmented-thumb" aria-hidden="true"></span>
+      <button id="tabAdd" class="segmented-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="addPanel" data-tab="add">{{add_title}}</button>
+      <button id="tabConfig" class="segmented-btn" type="button" role="tab" aria-selected="false" aria-controls="configPanel" data-tab="config">{{config_title}}</button>
+    </div>
+    <div id="addPanel" class="tab-panel" role="tabpanel" aria-labelledby="tabAdd">
+      <p class="muted small panel-desc">{{add_desc}}</p>
+      <form id="addForm" class="form-stack">
+        <div class="field">
+          <label for="authCode">{{add_code_label}}</label>
+          <input id="authCode" type="text" autocomplete="off" placeholder="{{add_code_placeholder}}">
+          <p class="muted small">{{add_code_help}}</p>
+        </div>
+        <button id="getCodeBtn" class="btn btn-secondary" type="button">{{add_get_code}}</button>
+        <div class="grid-2">
+          <div class="field">
+            <label for="addUsername">{{add_username_label}}</label>
+            <input id="addUsername" type="text" autocomplete="off" placeholder="{{add_username_placeholder}}">
+          </div>
+          <div class="field">
+            <label for="addPassword">{{add_password_label}}</label>
+            <div class="input-with-action">
+              <input id="addPassword" type="password" autocomplete="new-password" placeholder="{{add_password_placeholder}}">
+              <button id="toggleAddPassword" class="btn btn-ghost btn-icon" type="button" aria-label="{{add_password_show}}" aria-pressed="false" data-label-show="{{add_password_show}}" data-label-hide="{{add_password_hide}}">
+                <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>
+                <svg class="eye-icon eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3l18 18"></path><path d="M10.6 6.1A9.9 9.9 0 0 1 12 6c6 0 9.5 6 9.5 6a17.4 17.4 0 0 1-3.2 4.1"></path><path d="M6.2 7.9A17.7 17.7 0 0 0 2.5 12s3.5 6 9.5 6a9.7 9.7 0 0 0 4.3-1"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>
+              </button>
+            </div>
+            <div class="strength" aria-live="polite">
+              <span class="strength-track"><span id="addPasswordBar" class="strength-bar"></span></span>
+              <span id="addPasswordLabel" class="muted small">{{password_strength_label}}</span>
+            </div>
+          </div>
+        </div>
+        <button id="addSubmit" class="btn btn-primary" type="submit">{{add_submit}}</button>
+        <p id="addMsg" class="inline-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div id="configPanel" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabConfig">
+      <p class="muted small panel-desc">{{config_desc}}</p>
+      <div class="field">
+        <label for="configText">{{config_textarea_label}}</label>
+        <textarea id="configText" rows="8" placeholder="{{config_placeholder}}"></textarea>
+      </div>
+      <div class="config-actions" aria-label="{{aria_config_actions}}">
+        <div class="action-group">
+          <button id="exportConfigBtn" class="btn btn-secondary" type="button">{{config_export}}</button>
+          <button id="copyConfigBtn" class="btn btn-ghost" type="button">{{config_copy}}</button>
+          <button id="pickConfigBtn" class="btn btn-ghost" type="button">{{config_pick}}</button>
+        </div>
+        <div class="action-group">
+          <button id="validateConfigBtn" class="btn btn-secondary" type="button">{{config_validate}}</button>
+          <button id="importConfigBtn" class="btn btn-primary" type="button">{{config_import}}</button>
+        </div>
+      </div>
+      <p id="configMsg" class="inline-msg" role="status" aria-live="polite"></p>
+      <div id="configResults" class="result-list" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="advancedCard" class="card" aria-labelledby="advancedTitle">
+    <div id="storageModePanel" class="byo-panel">
+      <strong>{{storage_mode_title}}</strong>
+      <p id="storageModeText" class="muted small">{{storage_mode_standard}}</p>
+      <p class="muted small">{{storage_mode_hint}}</p>
+      <p id="configUnavailableText" class="inline-msg hidden" role="alert"></p>
+    </div>
+    <div class="section-head">
+      <div>
+        <h2 id="advancedTitle">{{advanced_title}}</h2>
+        <p class="muted small">{{advanced_subtitle}}</p>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-tile">
+        <span class="muted small">{{advanced_version}}</span>
+        <strong id="advancedVersion">--</strong>
+      </div>
+      <div class="info-tile">
+        <span class="muted small">{{advanced_webdav_port}}</span>
+        <strong id="advancedWebdavPort">1900</strong>
+        <span class="muted small">{{advanced_webdav_port_desc}}</span>
+      </div>
+      <div class="info-tile">
+        <span class="muted small">{{advanced_listen_mode}}</span>
+        <strong id="advancedListenMode">--</strong>
+        <span id="advancedListenModeDesc" class="muted small">{{advanced_listen_lan_desc}}</span>
+      </div>
+      <div class="info-tile">
+        <span class="muted small">{{advanced_admin_port}}</span>
+        <strong>3000</strong>
+        <span class="muted small">{{advanced_admin_port_desc}}</span>
+      </div>
+    </div>
+    <div class="backup-panel">
+      <div>
+        <strong>{{advanced_backups}}</strong>
+        <p class="muted small">{{advanced_backups_desc}}</p>
+        <p class="muted small">{{advanced_backups_guide}}</p>
+      </div>
+      <button id="backupsBtn" class="btn btn-ghost btn-small" type="button">{{advanced_backups_show}}</button>
+    </div>
+    <div id="backupsList" class="result-list hidden" aria-live="polite"></div>
+    <div class="feature-panel" id="webdavSettingsPanel">
+      <strong>{{advanced_webdav_settings}}</strong>
+      <p class="muted small">{{advanced_webdav_settings_desc}}</p>
+      <div class="webdav-settings-grid">
+        <div class="field">
+          <label for="webdavPortInput">{{advanced_webdav_port_input}}</label>
+          <input id="webdavPortInput" type="number" min="1024" max="65535" step="1" inputmode="numeric" aria-describedby="webdavPortHelp">
+          <p id="webdavPortHelp" class="muted small">{{advanced_webdav_port_help}}</p>
+        </div>
+        <div class="field">
+          <label for="passwordPolicySelect">{{advanced_webdav_password_policy}}</label>
+          <select id="passwordPolicySelect" aria-describedby="passwordPolicyHelp">
+            <option value="compat">{{advanced_password_policy_compat}}</option>
+            <option value="strong">{{advanced_password_policy_strong}}</option>
+          </select>
+          <p id="passwordPolicyHelp" class="muted small">{{advanced_webdav_password_policy_desc}}</p>
+        </div>
+      </div>
+      <label class="check-row" for="webdavLocalOnlyToggle"><input id="webdavLocalOnlyToggle" type="checkbox"> <span>{{advanced_webdav_local_only}}</span></label>
+      <p class="muted small">{{advanced_webdav_local_only_desc}}</p>
+      <p class="muted small">{{advanced_webdav_restart_note}}</p>
+      <div class="actions">
+        <button id="webdavSettingsApplyBtn" class="btn btn-secondary btn-small" type="button">{{advanced_webdav_apply}}</button>
+        <button id="webdavSettingsResetBtn" class="btn btn-ghost btn-small" type="button">{{advanced_webdav_reset}}</button>
+      </div>
+      <p id="webdavSettingsMsg" class="inline-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="feature-panel">
+      <strong>{{advanced_hide_cards}}</strong>
+      <p class="muted small">{{advanced_hide_cards_desc}}</p>
+      <div id="cardVisibilityList" class="feature-list"></div>
+    </div>
+    <div class="feature-panel diagnostics-panel">
+      <div class="diagnostics-head">
+        <div>
+          <strong>{{advanced_diagnostics}}</strong>
+          <p class="muted small">{{advanced_diagnostics_desc}}</p>
+        </div>
+        <div class="actions">
+          <button id="diagnosticsRefreshBtn" class="btn btn-ghost btn-small" type="button">{{advanced_diagnostics_refresh}}</button>
+          <button id="diagnosticsExportBtn" class="btn btn-secondary btn-small" type="button">{{advanced_diagnostics_export}}</button>
+          <button id="diagnosticsLogToggle" class="btn btn-ghost btn-small" type="button" aria-expanded="false" aria-controls="diagnosticsLog">{{advanced_diagnostics_show}}</button>
+        </div>
+      </div>
+      <pre id="diagnosticsLog" class="log-view hidden" aria-live="polite">{{advanced_diagnostics_empty}}</pre>
+      <p id="diagnosticsMsg" class="inline-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="about-panel">
+      <p class="advanced-about muted small"><strong>{{advanced_about}}</strong> {{advanced_about_desc}}</p>
+      <div class="about-row">
+        <button id="licenseBtn" class="about-link" type="button">{{advanced_license}}</button>
+      </div>
+      <div class="about-row">
+        <span class="muted small">{{advanced_ack}}</span> <svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <a id="ackLink" class="about-link" href="https://github.com/RzdPai/Huawei_Cloud_Webdav" target="_blank" rel="noopener noreferrer">RzdPai/Huawei_Cloud_Webdav</a>
+      </div>
+      <div class="about-row">
+        <span class="muted small">{{advanced_project}}</span>
+        <span class="muted small">{{advanced_project_placeholder}}</span>
+      </div>
+      <div class="about-row">
+        <svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <a class="about-link repo-link" href="https://github.com/Erichx29/CloudDock" target="_blank" rel="noopener noreferrer">GitHub · 主站 · Erichx29/CloudDock</a>
+      </div>
+      <div class="about-row">
+        <svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.982 0 1.778-.796 1.778-1.778v-.296a.593.593 0 0 0-.592-.593h-4.15a.592.592 0 0 1-.592-.592v-1.482a.593.593 0 0 1 .593-.592h6.815c.327 0 .593.265.593.592v3.408a4 4 0 0 1-4 4H5.926a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.445-4.444h8.296Z"/></svg>
+        <a class="about-link repo-link" href="https://gitee.com/Erichx29/CloudDock" target="_blank" rel="noopener noreferrer">Gitee · 镜像 · Erichx29/CloudDock</a>
+      </div>
+      <div class="about-row">
+        <svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m15.585 4.586.486-.274q.032.17.06.303c.032.158.06.289.072.418.103 1.118.665 1.941 1.462 2.127 1.165.27 2.264-.177 2.856-1.164.711-1.184.403-2.634-.808-3.507C16.346.061 12.647-.609 8.663.56.072 3.095-2.867 13.65 3.23 20.122c2.608 2.769 5.92 3.964 9.68 3.873 4.817-.113 8.285-2.513 10.5-6.674 1.57-2.952-.137-6.178-3.405-6.849a21 21 0 0 0-5.675-.362 4.8 4.8 0 0 0-1.805.548c-.625.325-.805.998-.735 1.666.065.608.531.972 1.086 1.064 1.118.175 2.25.277 3.378.37.327.027.657.03.986.033.473.005.944.01 1.405.086 1.314.217 1.766 1.284 1.09 2.425a4.7 4.7 0 0 1-.577.766 6.55 6.55 0 0 1-3.318 1.964c-2.333.57-4.669.603-6.99-.13-2.645-.835-4.221-2.777-4.277-5.392A9.1 9.1 0 0 1 5.76 8.907c.36-.654.558-1.327.503-2.067a26 26 0 0 1-.05-.972l-.025-.565q.401.084.792.212c1.011.406 2.007.592 3.102.294a5.6 5.6 0 0 1 1.902-.122 4.76 4.76 0 0 0 2.921-.714c.218-.128.439-.251.681-.387"/></svg>
+        <a class="about-link repo-link" href="https://gitcode.com/Eric_0129/CloudDock" target="_blank" rel="noopener noreferrer">GitCode · 镜像 · Eric_0129/CloudDock</a>
+      </div>
+      <div class="about-row">
+        <svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <span class="muted small">{{advanced_contact}}</span>
+        <a class="about-link contact-link" href="mailto:763520588@qq.com">763520588@qq.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite" aria-label="{{aria_toast}}"></div>
+
+<div id="recycleModal" class="modal modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="recycleModalTitle">
+  <div class="modal-card modal-card-wide" tabindex="-1">
+    <div class="modal-head">
+      <h2 id="recycleModalTitle">{{drive_recycle_title}}</h2>
+      <button id="recycleModalClose" class="btn btn-ghost btn-small" type="button" aria-label="{{aria_modal_close}}">{{common_close}}</button>
+    </div>
+    <div class="modal-body">
+      <div class="drive-toolbar">
+        <label class="check-row" for="recycleUserSelect"><span class="muted small">{{drive_account_label}}</span>
+          <select id="recycleUserSelect"></select>
+        </label>
+        <div class="actions">
+          <button id="recycleLoadBtn" class="btn btn-secondary btn-small" type="button">{{drive_recycle_load}}</button>
+          <button id="recycleEmptyBtn" class="btn btn-danger btn-small" type="button">{{drive_recycle_empty}}</button>
+        </div>
+      </div>
+      <p class="muted small">{{drive_recycle_desc}}</p>
+      <p id="recycleMsg" class="inline-msg" role="status" aria-live="polite"></p>
+      <div id="recycleList" class="result-list" aria-live="polite"></div>
+      <div id="recyclePager" class="pager hidden" role="navigation" aria-label="{{drive_pager_aria}}"></div>
+    </div>
+  </div>
+</div>
+
+<div id="favoritesModal" class="modal modal-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="favoritesModalTitle">
+  <div class="modal-card modal-card-wide" tabindex="-1">
+    <div class="modal-head">
+      <h2 id="favoritesModalTitle">{{drive_favorites_title}}</h2>
+      <button id="favoritesModalClose" class="btn btn-ghost btn-small" type="button" aria-label="{{aria_modal_close}}">{{common_close}}</button>
+    </div>
+    <div class="modal-body">
+      <div class="drive-toolbar">
+        <label class="check-row" for="favoritesUserSelect"><span class="muted small">{{drive_account_label}}</span>
+          <select id="favoritesUserSelect"></select>
+        </label>
+        <button id="favoritesRefreshBtn" class="btn btn-secondary btn-small" type="button">{{drive_favorites_refresh}}</button>
+      </div>
+      <p class="muted small">{{drive_favorites_desc}}</p>
+      <p id="favoritesMsg" class="inline-msg" role="status" aria-live="polite"></p>
+      <div id="favoritesList" class="result-list" aria-live="polite"></div>
+      <div id="favoritesPager" class="pager hidden" role="navigation" aria-label="{{drive_pager_aria}}"></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+  <div class="modal-card" tabindex="-1">
+    <div class="modal-head">
+      <h2 id="modalTitle">{{modal_confirm_title}}</h2>
+      <button id="modalClose" class="btn btn-ghost btn-small" type="button" aria-label="{{aria_modal_close}}">{{common_close}}</button>
+    </div>
+    <p id="modalDesc" class="muted"></p>
+    <div id="modalInputWrap" class="field hidden">
+      <label id="modalInputLabel" for="modalInput"></label>
+      <input id="modalInput" type="text" autocomplete="off">
+    </div>
+    <div class="modal-actions">
+      <button id="modalCancel" class="btn btn-ghost" type="button">{{common_cancel}}</button>
+      <button id="modalConfirm" class="btn btn-primary" type="button">{{common_confirm}}</button>
+    </div>
+  </div>
+</div>
+<div id="licenseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+  <div class="modal-card license-card" tabindex="-1">
+    <div class="modal-head">
+      <h2 id="licenseModalTitle">{{advanced_license_title}}</h2>
+      <button id="licenseClose" class="btn btn-ghost btn-small" type="button" aria-label="{{aria_modal_close}}">{{common_close}}</button>
+    </div>
+    <pre id="licenseModalBody" class="muted small license-body">{{advanced_license_body}}</pre>
+    <div class="modal-actions">
+      <button id="licenseCopy" class="btn btn-ghost" type="button">{{advanced_license_copy}}</button>
+      <button id="licenseOk" class="btn btn-primary" type="button">{{common_ok}}</button>
+    </div>
+  </div>
+</div>
+{{{footer}}}
