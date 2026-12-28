@@ -1,0 +1,879 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "CloudDock tray service"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "CloudDock manager"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "CloudDock"
+    },
+    {
+      "name": "statusbar_desc",
+      "value": "Status bar tray panel"
+    },
+    {
+      "name": "internet_reason",
+      "value": "Used to access the local WebDAV admin page and probe service status"
+    },
+    {
+      "name": "terminate_reason",
+      "value": "Keep the service and tray running when the window is closed"
+    },
+    {
+      "name": "app_title",
+      "value": "CloudDock"
+    },
+    {
+      "name": "status_running",
+      "value": "Service running"
+    },
+    {
+      "name": "status_stopped",
+      "value": "Service stopped"
+    },
+    {
+      "name": "status_starting",
+      "value": "Starting…"
+    },
+    {
+      "name": "btn_start",
+      "value": "Start"
+    },
+    {
+      "name": "btn_starting",
+      "value": "Starting"
+    },
+    {
+      "name": "btn_stop",
+      "value": "Stop"
+    },
+    {
+      "name": "btn_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "btn_settings",
+      "value": "Settings"
+    },
+    {
+      "name": "btn_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "btn_copy",
+      "value": "Copy"
+    },
+    {
+      "name": "btn_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "btn_confirm",
+      "value": "OK"
+    },
+    {
+      "name": "btn_start_service",
+      "value": "Start service"
+    },
+    {
+      "name": "btn_close",
+      "value": "Close"
+    },
+    {
+      "name": "info_webdav_label",
+      "value": "WebDAV address"
+    },
+    {
+      "name": "info_admin_label",
+      "value": "Admin page"
+    },
+    {
+      "name": "info_lan_label",
+      "value": "LAN address"
+    },
+    {
+      "name": "info_lan_unavailable",
+      "value": "No network"
+    },
+    {
+      "name": "info_lan_tip",
+      "value": "Devices on the same LAN can access this address"
+    },
+    {
+      "name": "info_copy_diag",
+      "value": "Copy diagnostics"
+    },
+    {
+      "name": "a11y_copy_webdav",
+      "value": "Copy WebDAV address"
+    },
+    {
+      "name": "a11y_copy_admin",
+      "value": "Copy admin page address"
+    },
+    {
+      "name": "a11y_copy_lan",
+      "value": "Copy LAN address"
+    },
+    {
+      "name": "a11y_lan_info",
+      "value": "Show LAN address info"
+    },
+    {
+      "name": "msg_copied_webdav",
+      "value": "WebDAV address copied"
+    },
+    {
+      "name": "msg_copied_admin",
+      "value": "Admin page address copied"
+    },
+    {
+      "name": "msg_copied_lan",
+      "value": "LAN address copied"
+    },
+    {
+      "name": "msg_copied_diag",
+      "value": "Diagnostics copied"
+    },
+    {
+      "name": "msg_copied_oauth_code",
+      "value": "Authorization code copied"
+    },
+    {
+      "name": "msg_copy_failed",
+      "value": "Copy failed: "
+    },
+    {
+      "name": "msg_manual_stopped",
+      "value": "Service stopped manually. Tap Start to run it again."
+    },
+    {
+      "name": "msg_auto_starting",
+      "value": "Starting the service automatically…"
+    },
+    {
+      "name": "msg_preparing_env",
+      "value": "Preparing runtime, please wait…"
+    },
+    {
+      "name": "msg_starting_service",
+      "value": "Starting the service, please wait…"
+    },
+    {
+      "name": "msg_loading_admin",
+      "value": "Service ready, loading the admin page…"
+    },
+    {
+      "name": "msg_reconnecting",
+      "value": "Service is restarting, please wait…"
+    },
+    {
+      "name": "msg_web_load_failed",
+      "value": "Failed to load admin page: "
+    },
+    {
+      "name": "msg_web_load_failed_generic",
+      "value": "Failed to load admin page. Tap Retry."
+    },
+    {
+      "name": "msg_empty_hint",
+      "value": "Start the service to manage WebDAV here"
+    },
+    {
+      "name": "msg_stopped_hint",
+      "value": "Tap Start to run the service again"
+    },
+    {
+      "name": "settings_title",
+      "value": "Settings"
+    },
+    {
+      "name": "settings_section_appearance",
+      "value": "Appearance"
+    },
+    {
+      "name": "settings_theme_system",
+      "value": "System"
+    },
+    {
+      "name": "settings_theme_light",
+      "value": "Light"
+    },
+    {
+      "name": "settings_theme_dark",
+      "value": "Dark"
+    },
+    {
+      "name": "settings_section_language",
+      "value": "Language"
+    },
+    {
+      "name": "settings_lang_system",
+      "value": "System"
+    },
+    {
+      "name": "settings_lang_zh",
+      "value": "简体中文"
+    },
+    {
+      "name": "settings_lang_en",
+      "value": "English"
+    },
+    {
+      "name": "settings_lang_hint",
+      "value": "Language changes apply immediately (main window, tray and admin page)"
+    },
+    {
+      "name": "settings_section_service",
+      "value": "Service"
+    },
+    {
+      "name": "settings_close_hint",
+      "value": "Show a hint when closing to tray"
+    },
+    {
+      "name": "settings_section_password",
+      "value": "Admin password"
+    },
+    {
+      "name": "settings_change_pwd",
+      "value": "Change admin password"
+    },
+    {
+      "name": "settings_section_about",
+      "value": "About"
+    },
+    {
+      "name": "settings_version",
+      "value": "Version"
+    },
+    {
+      "name": "settings_ports",
+      "value": "Ports"
+    },
+    {
+      "name": "settings_ports_value",
+      "value": "WebDAV 1910 · Admin 3010"
+    },
+    {
+      "name": "settings_autostart_hint",
+      "value": "Closing the window only minimizes it to the tray and the service keeps running. To start on boot, allow auto-start in Settings > App launch management."
+    },
+    {
+      "name": "settings_diagnostics",
+      "value": "Diagnostics"
+    },
+    {
+      "name": "settings_diagnostics_copy",
+      "value": "Copy diagnostics"
+    },
+    {
+      "name": "pwd_title",
+      "value": "Change admin password"
+    },
+    {
+      "name": "pwd_current_placeholder",
+      "value": "Current admin password"
+    },
+    {
+      "name": "pwd_new_placeholder",
+      "value": "New password (4–32 characters)"
+    },
+    {
+      "name": "pwd_confirm_placeholder",
+      "value": "Confirm new password"
+    },
+    {
+      "name": "pwd_save",
+      "value": "Save"
+    },
+    {
+      "name": "pwd_err_old_empty",
+      "value": "Enter the current admin password"
+    },
+    {
+      "name": "pwd_err_len",
+      "value": "Password must be 4–32 characters"
+    },
+    {
+      "name": "pwd_err_mismatch",
+      "value": "The two passwords do not match"
+    },
+    {
+      "name": "pwd_err_old_wrong",
+      "value": "Current admin password is incorrect. Change canceled."
+    },
+    {
+      "name": "pwd_ok",
+      "value": "Password changed. Log in to the admin page with the new password."
+    },
+    {
+      "name": "pwd_checking",
+      "value": "Verifying…"
+    },
+    {
+      "name": "pwd_saving",
+      "value": "Saving…"
+    },
+    {
+      "name": "pwd_fail_prefix",
+      "value": "Change failed: "
+    },
+    {
+      "name": "pwd_exception_prefix",
+      "value": "Change error: "
+    },
+    {
+      "name": "first_run_title",
+      "value": "First use · Set admin password"
+    },
+    {
+      "name": "first_run_default_pwd",
+      "value": "Initial default admin password: "
+    },
+    {
+      "name": "first_run_copy_default",
+      "value": "Copy default password"
+    },
+    {
+      "name": "first_run_desc",
+      "value": "Keep the default password or set your own. Changing the admin password later requires the current password. The password is stored only in the local app sandbox and resets to the default after clearing app data or reinstalling."
+    },
+    {
+      "name": "first_run_forgot_hint",
+      "value": "Forgot the password? Tap Refresh 5 times quickly on the home page to reset it to the default."
+    },
+    {
+      "name": "first_run_tray_hint",
+      "value": "Closing the window only minimizes it to the tray and the service keeps running. To start on boot, allow auto-start in Settings > App launch management."
+    },
+    {
+      "name": "first_run_keep",
+      "value": "Keep default password"
+    },
+    {
+      "name": "first_run_change",
+      "value": "Set a password"
+    },
+    {
+      "name": "first_run_save_enter",
+      "value": "Save and enter"
+    },
+    {
+      "name": "first_run_back",
+      "value": "Back"
+    },
+    {
+      "name": "first_run_saved_keep",
+      "value": "Done. Log in to the admin page with the default password."
+    },
+    {
+      "name": "first_run_saved_change",
+      "value": "Password set. Log in to the admin page with the new password."
+    },
+    {
+      "name": "first_run_saving",
+      "value": "Saving…"
+    },
+    {
+      "name": "first_run_save_fail_prefix",
+      "value": "Save failed: "
+    },
+    {
+      "name": "first_run_save_exception_prefix",
+      "value": "Save error: "
+    },
+    {
+      "name": "first_run_copied_default",
+      "value": "Default password copied"
+    },
+    {
+      "name": "dlg_stop_title",
+      "value": "Stop service"
+    },
+    {
+      "name": "dlg_stop_msg",
+      "value": "WebDAV and the admin page will be unavailable. Stop the service?"
+    },
+    {
+      "name": "dlg_reset_title",
+      "value": "Reset admin password"
+    },
+    {
+      "name": "dlg_reset_msg",
+      "value": "The admin password will be reset to the default and the service will restart. Continue?"
+    },
+    {
+      "name": "msg_reset_ok_prefix",
+      "value": "Reset to the default password "
+    },
+    {
+      "name": "msg_reset_ok_suffix",
+      "value": ", log in to the admin page again"
+    },
+    {
+      "name": "msg_reset_fail_prefix",
+      "value": "Fallback reset failed: "
+    },
+    {
+      "name": "msg_reset_exception_prefix",
+      "value": "Fallback reset error: "
+    },
+    {
+      "name": "tray_status_running",
+      "value": "Service running"
+    },
+    {
+      "name": "tray_status_stopped",
+      "value": "Service stopped"
+    },
+    {
+      "name": "tray_webdav_label",
+      "value": "WebDAV"
+    },
+    {
+      "name": "tray_admin_label",
+      "value": "Admin"
+    },
+    {
+      "name": "tray_btn_open_admin",
+      "value": "Open admin page"
+    },
+    {
+      "name": "tray_btn_start",
+      "value": "Start service"
+    },
+    {
+      "name": "tray_btn_stop",
+      "value": "Stop service"
+    },
+    {
+      "name": "tray_btn_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "tray_btn_exit",
+      "value": "Exit"
+    },
+    {
+      "name": "tray_msg_starting",
+      "value": "Starting service…"
+    },
+    {
+      "name": "tray_msg_stopping",
+      "value": "Stopping service…"
+    },
+    {
+      "name": "tray_msg_exiting",
+      "value": "Exiting…"
+    },
+    {
+      "name": "tray_err_ctx",
+      "value": "App context unavailable"
+    },
+    {
+      "name": "tray_err_op_prefix",
+      "value": "Operation failed: "
+    },
+    {
+      "name": "tray_updated_prefix",
+      "value": "Updated "
+    },
+    {
+      "name": "tray_dlg_exit_title",
+      "value": "Exit app"
+    },
+    {
+      "name": "tray_dlg_exit_msg",
+      "value": "The WebDAV service will stop and the tray icon will be removed. Exit?"
+    },
+    {
+      "name": "tray_dlg_stop_title",
+      "value": "Stop service"
+    },
+    {
+      "name": "tray_dlg_stop_msg",
+      "value": "WebDAV and the admin page will be unavailable. Stop the service?"
+    },
+    {
+      "name": "tray_menu_open_admin",
+      "value": "Open admin page"
+    },
+    {
+      "name": "tray_menu_start",
+      "value": "Start service"
+    },
+    {
+      "name": "tray_menu_stop",
+      "value": "Stop service"
+    },
+    {
+      "name": "tray_menu_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "tray_hover_running",
+      "value": "Service running · 127.0.0.1:1910"
+    },
+    {
+      "name": "tray_hover_stopped",
+      "value": "Service stopped · Click for details"
+    },
+    {
+      "name": "tray_quick_title",
+      "value": "CloudDock"
+    },
+    {
+      "name": "toast_close_hint",
+      "value": "Minimized to tray, service keeps running; right-click the tray icon to exit"
+    },
+    {
+      "name": "settings_autostart_label",
+      "value": "Auto-start (system settings)"
+    },
+    {
+      "name": "settings_autostart_status_on",
+      "value": "On"
+    },
+    {
+      "name": "settings_autostart_status_off",
+      "value": "Off"
+    },
+    {
+      "name": "settings_autostart_status_unsupported",
+      "value": "Not supported on this device"
+    },
+    {
+      "name": "settings_autostart_status_unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "settings_autostart_open",
+      "value": "Open Settings"
+    },
+    {
+      "name": "settings_autostart_open_fail",
+      "value": "Unable to open system settings"
+    },
+    {
+      "name": "web_back",
+      "value": "Back"
+    },
+    {
+      "name": "web_forward",
+      "value": "Forward"
+    },
+    {
+      "name": "web_reload",
+      "value": "Reload"
+    },
+    {
+      "name": "web_home",
+      "value": "Admin home"
+    },
+    {
+      "name": "stage_not_started",
+      "value": "Not started"
+    },
+    {
+      "name": "stage_runtime_ready",
+      "value": "Runtime ready"
+    },
+    {
+      "name": "stage_read_runtime",
+      "value": "Loading bundled runtime"
+    },
+    {
+      "name": "stage_write_sandbox",
+      "value": "Preparing environment"
+    },
+    {
+      "name": "stage_extract_runtime",
+      "value": "Unpacking runtime"
+    },
+    {
+      "name": "stage_write_marker",
+      "value": "Finishing setup"
+    },
+    {
+      "name": "stage_extract_done",
+      "value": "Runtime ready"
+    },
+    {
+      "name": "stage_extract_failed",
+      "value": "Setup failed"
+    },
+    {
+      "name": "stage_start_timeout",
+      "value": "Startup timed out"
+    },
+    {
+      "name": "stage_starting",
+      "value": "Starting"
+    },
+    {
+      "name": "stage_already_running",
+      "value": "Service already running"
+    },
+    {
+      "name": "stage_node_missing",
+      "value": "Runtime missing"
+    },
+    {
+      "name": "stage_launch_node",
+      "value": "Starting service process"
+    },
+    {
+      "name": "stage_exec_failed",
+      "value": "Startup failed"
+    },
+    {
+      "name": "stage_started_wait_port",
+      "value": "Starting, waiting for service"
+    },
+    {
+      "name": "stage_start_failed",
+      "value": "Startup failed"
+    },
+    {
+      "name": "stage_started_port_ready",
+      "value": "Service ready"
+    },
+    {
+      "name": "stage_start_exception",
+      "value": "Startup error"
+    },
+    {
+      "name": "stage_stopped",
+      "value": "Service stopped"
+    },
+    {
+      "name": "err_password_length",
+      "value": "Password must be 4–32 characters"
+    },
+    {
+      "name": "err_password_chars",
+      "value": "Password cannot contain spaces or control characters"
+    },
+    {
+      "name": "err_write_secrets",
+      "value": "Failed to write credentials file"
+    },
+    {
+      "name": "err_password_saved_restart_failed",
+      "value": "Password saved, but failed to restart service: %s"
+    },
+    {
+      "name": "err_file_too_large",
+      "value": "File too large (%s bytes)"
+    },
+    {
+      "name": "err_read_file",
+      "value": "Unable to read file"
+    },
+    {
+      "name": "err_write_file",
+      "value": "Unable to write file"
+    },
+    {
+      "name": "err_runtime_not_ready",
+      "value": "Runtime not ready"
+    },
+    {
+      "name": "err_node_not_found",
+      "value": "Runtime missing; please reinstall the app"
+    },
+    {
+      "name": "err_native",
+      "value": "Service failed to start: %s"
+    },
+    {
+      "name": "err_port_not_ready",
+      "value": "Service did not become ready. Please retry. Log: %s"
+    },
+    {
+      "name": "err_start_timeout",
+      "value": "Startup timed out. Please retry (%s)"
+    },
+    {
+      "name": "err_start_exception",
+      "value": "Startup failed: %s"
+    },
+    {
+      "name": "err_ensure_runtime",
+      "value": "Setup failed: %s"
+    },
+    {
+      "name": "diag_version",
+      "value": "Version: %s (%s)"
+    },
+    {
+      "name": "diag_stage",
+      "value": "Stage: %s"
+    },
+    {
+      "name": "diag_none",
+      "value": "(none)"
+    },
+    {
+      "name": "diag_log_tail",
+      "value": "Recent log:"
+    },
+    {
+      "name": "diag_empty",
+      "value": "(none)"
+    },
+    {
+      "name": "err_context_not_ready",
+      "value": "App not ready yet"
+    },
+    {
+      "name": "msg_save_cancelled",
+      "value": "Save canceled"
+    },
+    {
+      "name": "msg_pick_cancelled",
+      "value": "Selection canceled"
+    },
+    {
+      "name": "msg_pick_hint_suffix",
+      "value": " (you can paste the config in the text box instead)"
+    },
+    {
+      "name": "settings_license",
+      "value": "Open-source license"
+    },
+    {
+      "name": "settings_license_value",
+      "value": "GNU AGPL-3.0"
+    },
+    {
+      "name": "settings_upstream",
+      "value": "Upstream"
+    },
+    {
+      "name": "settings_upstream_value",
+      "value": "RzdPai/Huawei_Cloud_Webdav"
+    },
+    {
+      "name": "settings_source_hint",
+      "value": "Built on open-source software under AGPL-3.0"
+    },
+    {
+      "name": "settings_section_security",
+      "value": "Advanced security"
+    },
+    {
+      "name": "settings_huks_label",
+      "value": "Encrypted config storage"
+    },
+    {
+      "name": "settings_huks_state_on",
+      "value": "On (system keystore encryption)"
+    },
+    {
+      "name": "settings_huks_state_off",
+      "value": "Off (default storage)"
+    },
+    {
+      "name": "settings_huks_hint",
+      "value": "Encrypts local config with the system keystore. Export and copy remain plain JSON; keep them safe."
+    },
+    {
+      "name": "dlg_huks_title",
+      "value": "Change config encryption"
+    },
+    {
+      "name": "dlg_huks_msg",
+      "value": "The service will briefly stop to migrate your config. It will roll back automatically if the change fails. Continue?"
+    },
+    {
+      "name": "huks_switch_busy",
+      "value": "Migrating configuration…"
+    },
+    {
+      "name": "huks_switch_on_ok",
+      "value": "Encryption enabled; service restarted"
+    },
+    {
+      "name": "huks_switch_off_ok",
+      "value": "Encryption disabled; service restarted"
+    },
+    {
+      "name": "huks_switch_failed",
+      "value": "Change failed, previous setting kept: "
+    },
+    {
+      "name": "err_huks_unavailable",
+      "value": "Device encryption unavailable; default storage kept"
+    },
+    {
+      "name": "settings_ack",
+      "value": "Acknowledgements"
+    },
+    {
+      "name": "settings_ack_value",
+      "value": "RzdPai/Huawei_Cloud_Webdav"
+    },
+    {
+      "name": "settings_project",
+      "value": "Project repository"
+    },
+    {
+      "name": "settings_project_value",
+      "value": ""
+    },
+    {
+      "name": "settings_project_placeholder",
+      "value": "To be published"
+    },
+    {
+      "name": "settings_license_title",
+      "value": "Open-source license"
+    },
+    {
+      "name": "settings_license_body",
+      "value": "Based on RzdPai/Huawei_Cloud_Webdav (GNU AGPL-3.0). Scroll above to read or copy the complete open-source software notice, warranty disclaimer, copyright notices and full license texts."
+    },
+    {
+      "name": "settings_license_copy",
+      "value": "Copy full notice"
+    },
+    {
+      "name": "settings_ack_title",
+      "value": "Acknowledgements"
+    },
+    {
+      "name": "settings_ack_body",
+      "value": "Thanks to upstream RzdPai/Huawei_Cloud_Webdav, the open-source community, and the authors of express, webdav-server and other dependencies."
+    },
+    {
+      "name": "settings_ack_repo",
+      "value": "Upstream repository"
+    },
+    {
+      "name": "settings_ack_open",
+      "value": "Open in browser"
+    },
+    {
+      "name": "settings_ack_copy",
+      "value": "Copy URL"
+    },
+    {
+      "name": "settings_ack_open_fail",
+      "value": "Could not open browser; copy the URL manually"
+    },
+    {
+      "name": "settings_project_hint",
+      "value": "Primary on GitHub, mirrors on Gitee and GitCode; tap a link to open it in your browser"},
+    {
+      "name": "settings_contact",
+      "value": "Contact email"
+    }
+  ]
+}
