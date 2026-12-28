@@ -263,3 +263,63 @@
 [2026-12-28T08:47:08.797Z] storage mode: standard
 [2026-12-28T08:47:08.804Z] storage mode: standard (public edition)
 [2026-12-28T08:47:08.872Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:58:33.599Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T09:58:34.130Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T09:58:34.828Z] storage mode: standard
+[2026-12-28T09:58:34.969Z] storage mode: standard
+[2026-12-28T09:58:34.976Z] storage mode: standard
+[2026-12-28T09:58:35.041Z] storage mode: standard
+[2026-12-28T09:58:35.054Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-AiMNmi/users.json.20261228-175835.bak
+[2026-12-28T09:58:35.073Z] storage mode: standard
+[2026-12-28T09:58:35.093Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:58:35.144Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:58:35.964Z] storage mode: standard (public edition)
+[2026-12-28T09:58:36.104Z] storage mode: standard
+[2026-12-28T09:59:11.290Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T09:59:11.803Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T09:59:12.168Z] storage mode: standard
+[2026-12-28T09:59:12.275Z] storage mode: standard
+[2026-12-28T09:59:12.314Z] storage mode: standard
+[2026-12-28T09:59:12.329Z] storage mode: standard
+[2026-12-28T09:59:12.337Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-JbPMcE/users.json.20261228-175912.bak
+[2026-12-28T09:59:12.351Z] storage mode: standard
+[2026-12-28T09:59:12.368Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:59:12.418Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:59:12.491Z] storage mode: standard (public edition)
+[2026-12-28T09:59:12.492Z] storage mode: standard
+[2026-12-28T09:59:21.416Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T09:59:21.743Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T09:59:22.347Z] storage mode: standard
+[2026-12-28T09:59:22.532Z] storage mode: standard
+[2026-12-28T09:59:22.546Z] storage mode: standard
+[2026-12-28T09:59:22.571Z] storage mode: standard
+[2026-12-28T09:59:22.581Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-oCaKbM/users.json.20261228-175922.bak
+[2026-12-28T09:59:22.583Z] storage mode: standard
+[2026-12-28T09:59:22.613Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:59:22.712Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:59:23.638Z] storage mode: standard (public edition)
+[2026-12-28T09:59:23.701Z] storage mode: standard
+[2026-12-28T09:59:30.387Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T09:59:30.978Z] storage mode: standard
+[2026-12-28T09:59:30.981Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T09:59:31.282Z] storage mode: standard
+[2026-12-28T09:59:31.301Z] storage mode: standard
+[2026-12-28T09:59:31.539Z] storage mode: standard
+[2026-12-28T09:59:31.598Z] storage mode: standard
+[2026-12-28T09:59:31.609Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-BKJdeN/users.json.20261228-175931.bak
+[2026-12-28T09:59:31.637Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:59:31.727Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:59:33.129Z] storage mode: standard (public edition)
+[2026-12-28T09:59:33.273Z] storage mode: standard
+[2026-12-28T09:59:56.829Z] 加密配置无法解密，以空配置启动（保留原文件，可导入明文 users.json 恢复）: keychain unseal failed: decrypt_failed
+[2026-12-28T09:59:57.350Z] OAuth callback rejected: invalid or expired state
+[2026-12-28T09:59:57.724Z] storage mode: standard
+[2026-12-28T09:59:57.712Z] storage mode: standard
+[2026-12-28T09:59:57.726Z] storage mode: standard
+[2026-12-28T09:59:57.756Z] storage mode: standard
+[2026-12-28T09:59:57.811Z] storage mode: standard
+[2026-12-28T09:59:57.928Z] 配置已从 v1 迁移到 v2，快照: /data/storage/el2/base/cache/webdav-v2-IgAjLi/users.json.20261228-175957.bak
+[2026-12-28T09:59:57.960Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:59:58.058Z] 配置来自更高版本 version=9，进入只读保护
+[2026-12-28T09:59:59.570Z] storage mode: standard (public edition)
+[2026-12-28T09:59:59.695Z] storage mode: standard
