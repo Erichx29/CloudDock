@@ -194,6 +194,6 @@ python3 tools/run_all_checks.py
 
 ## 项目地址
 
-- Gitee：https://gitee.com/Erichx29/CloudDock
-- GitCode：https://gitcode.com/Eric_0129/CloudDock
-- GitHub：https://github.com/Erichx29/CloudDock
+- GitHub（主站）：https://github.com/Erichx29/CloudDock
+- Gitee（镜像）：https://gitee.com/Erichx29/CloudDock
+- GitCode（镜像）：https://gitcode.com/Eric_0129/CloudDock
