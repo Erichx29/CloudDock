@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Import guide illustration">
+  <rect width="160" height="160" rx="40" fill="#E8F0FF"/>
+  <rect x="34" y="40" width="92" height="76" rx="12" fill="#FFFFFF" stroke="#0A59F7" stroke-width="4"/>
+  <path d="M50 62h60M50 78h44M50 94h36" stroke="#B9CFFB" stroke-width="6" stroke-linecap="round"/>
+  <path d="M104 100v26m0 0l-10-10m10 10l10-10" fill="none" stroke="#0A59F7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
