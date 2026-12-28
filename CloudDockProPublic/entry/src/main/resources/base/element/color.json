@@ -1,0 +1,116 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "transparent",
+      "value": "#00000000"
+    },
+    {
+      "name": "brand_primary",
+      "value": "#0A59F7"
+    },
+    {
+      "name": "brand_text",
+      "value": "#0A59F7"
+    },
+    {
+      "name": "brand_on_primary",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "page_bg",
+      "value": "#F1F3F5"
+    },
+    {
+      "name": "card_bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "card_border",
+      "value": "#E6E8EB"
+    },
+    {
+      "name": "divider",
+      "value": "#E6E8EB"
+    },
+    {
+      "name": "text_primary",
+      "value": "#182431"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#5F6A78"
+    },
+    {
+      "name": "text_tertiary",
+      "value": "#8D96A3"
+    },
+    {
+      "name": "input_bg",
+      "value": "#F1F3F5"
+    },
+    {
+      "name": "chip_bg",
+      "value": "#F1F3F5"
+    },
+    {
+      "name": "status_dot_success",
+      "value": "#22C55E"
+    },
+    {
+      "name": "status_dot_warning",
+      "value": "#F59E0B"
+    },
+    {
+      "name": "status_dot_error",
+      "value": "#EF4444"
+    },
+    {
+      "name": "status_success",
+      "value": "#1B8A45"
+    },
+    {
+      "name": "status_success_bg",
+      "value": "#E8F7EE"
+    },
+    {
+      "name": "status_warning",
+      "value": "#B45309"
+    },
+    {
+      "name": "status_warning_bg",
+      "value": "#FFF7E6"
+    },
+    {
+      "name": "status_error",
+      "value": "#D92D20"
+    },
+    {
+      "name": "status_error_bg",
+      "value": "#FDECEA"
+    },
+    {
+      "name": "status_info_bg",
+      "value": "#EAF2FF"
+    },
+    {
+      "name": "reconnect_mask",
+      "value": "#CCFFFFFF"
+    },
+    {
+      "name": "overlay_bg",
+      "value": "#66000000"
+    },
+    {
+      "name": "dialog_bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "tray_surface",
+      "value": "#F2F3F5"
+    }
+  ]
+}
