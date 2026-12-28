@@ -1,0 +1,13 @@
+node_modules/
+oh_modules/
+.hvigor/
+.cxx/
+**/build/
+__pycache__/
+*.hap
+*.log
+*.bak_*
+signing.local.json
+build-profile.json5
+签名材料/
+*安装包/
