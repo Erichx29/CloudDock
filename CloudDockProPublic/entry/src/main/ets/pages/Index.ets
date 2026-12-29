@@ -2561,7 +2561,7 @@ struct Index {
                 .javaScriptProxy({
                   object: this.webdavHost,
                   name: 'webdavHost',
-                  methodList: ['saveConfigFile', 'pickConfigFile', 'setLanguage', 'setTokenNotice', 'saveDiagnosticsFile', 'saveDownloadedFile', 'openDownloadedFile', 'openExternalUrl'],
+                  methodList: ['saveConfigFile', 'pickConfigFile', 'setLanguage', 'setTokenNotice', 'saveDiagnosticsFile', 'saveDownloadedFile', 'openDownloadedFile', 'openExternalUrl', 'clearOAuthCookies'],
                   controller: this.controller
                 })
                 .onLoadIntercept((event) => {

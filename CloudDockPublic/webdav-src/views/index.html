@@ -288,4 +288,17 @@
     </div>
   </div>
 </div>
+<div id="oauthChoiceModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="oauthChoiceTitle" aria-describedby="oauthChoiceDesc">
+  <div class="modal-card" tabindex="-1">
+    <div class="modal-head">
+      <h2 id="oauthChoiceTitle">{{oauth_choice_title}}</h2>
+      <button id="oauthChoiceClose" class="btn btn-ghost btn-small" type="button" aria-label="{{aria_modal_close}}">{{common_close}}</button>
+    </div>
+    <p id="oauthChoiceDesc" class="muted">{{oauth_choice_desc}}</p>
+    <div class="modal-actions">
+      <button id="oauthChoiceExisting" class="btn btn-secondary" type="button">{{oauth_choice_existing}}</button>
+      <button id="oauthChoiceNew" class="btn btn-primary" type="button">{{oauth_choice_new}}</button>
+    </div>
+  </div>
+</div>
 {{{footer}}}

@@ -430,5 +430,11 @@
   "advanced_contact": "联系邮箱",
   "advanced_repo_github": "GitHub · 主站 · Erichx29/CloudDock",
   "advanced_repo_gitee": "Gitee · 镜像 · Erichx29/CloudDock",
-  "advanced_repo_gitcode": "GitCode · 镜像 · Eric_0129/CloudDock"
+  "advanced_repo_gitcode": "GitCode · 镜像 · Eric_0129/CloudDock",
+  "oauth_choice_title": "选择授权码方式",
+  "oauth_choice_desc": "再次获取会回填上一次华为账号的授权码。选择「填写已有授权码」将保留登录态直接跳转并回填；选择「获取新的授权码」将清除登录态后重新登录，以切换账号。",
+  "oauth_choice_existing": "填写已有授权码",
+  "oauth_choice_new": "获取新的授权码",
+  "oauth_choice_existing_hint": "保留当前登录态，正在打开授权页面并回填已有授权码…",
+  "oauth_choice_cleared": "已清除华为登录态，正在打开新的授权页面…"
 }

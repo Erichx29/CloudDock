@@ -23,7 +23,7 @@ const { renderLoginPage, renderAdminPage, renderOAuthCallbackPage, loadI18n, nor
 const ADMIN_PORT = process.env.ADMIN_PORT || 3010;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 const DEFAULT_SESSION_SECRET = 'ab240164b920073c72aac9ffdac5b2c5d33e79c8beb0ecea';
-const APP_VERSION = process.env.APP_VERSION || '6.1.7';
+const APP_VERSION = process.env.APP_VERSION || '6.1.10';
 const WEBUI_DIR = path.join(__dirname, '..', 'webui');
 
 const adminApp = express();

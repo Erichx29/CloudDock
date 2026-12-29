@@ -800,6 +800,67 @@
     activate('add');
   }
 
+  var OAUTH_CLICKS_KEY = 'webdav_oauth_click_count';
+  var oauthClickFallback = 0;
+  var oauthChoiceResolve = null;
+  var oauthChoiceLastFocus = null;
+
+  function getOAuthClicks() {
+    try {
+      var n = parseInt(sessionStorage.getItem(OAUTH_CLICKS_KEY), 10);
+      return !isNaN(n) && n > 0 ? n : 0;
+    } catch (e) {
+      return oauthClickFallback;
+    }
+  }
+  function incrementOAuthClicks() {
+    var n = getOAuthClicks() + 1;
+    oauthClickFallback = n;
+    try { sessionStorage.setItem(OAUTH_CLICKS_KEY, String(n)); } catch (e) { /* ignore */ }
+    return n;
+  }
+  function closeOAuthChoice(choice) {
+    var modal = byId('oauthChoiceModal');
+    if (modal) { modal.classList.add('hidden'); }
+    var resolve = oauthChoiceResolve;
+    oauthChoiceResolve = null;
+    if (oauthChoiceLastFocus && typeof oauthChoiceLastFocus.focus === 'function') {
+      oauthChoiceLastFocus.focus();
+    }
+    if (resolve) { resolve(choice || ''); }
+  }
+  function openOAuthChoiceModal() {
+    var modal = byId('oauthChoiceModal');
+    if (!modal) { return Promise.resolve('new'); }
+    oauthChoiceLastFocus = document.activeElement;
+    modal.classList.remove('hidden');
+    var first = byId('oauthChoiceExisting');
+    if (first) { first.focus(); }
+    return new Promise(function (resolve) { oauthChoiceResolve = resolve; });
+  }
+  function setupOAuthChoiceModal() {
+    var modal = byId('oauthChoiceModal');
+    if (!modal) { return; }
+    var close = byId('oauthChoiceClose');
+    var existing = byId('oauthChoiceExisting');
+    var fresh = byId('oauthChoiceNew');
+    if (close) { close.addEventListener('click', function () { closeOAuthChoice(''); }); }
+    if (existing) { existing.addEventListener('click', function () { closeOAuthChoice('existing'); }); }
+    if (fresh) { fresh.addEventListener('click', function () { closeOAuthChoice('new'); }); }
+    modal.addEventListener('click', function (ev) { if (ev.target === modal) { closeOAuthChoice(''); } });
+    modal.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { ev.preventDefault(); closeOAuthChoice(''); return; }
+      if (ev.key !== 'Tab') { return; }
+      var focusables = Array.prototype.slice.call(modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+      if (focusables.length === 0) { return; }
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    });
+  }
+
   function setupAddAccount() {
     var form = byId('addForm');
     if (!form) { return; }
@@ -835,9 +896,32 @@
     if (getCodeBtn) {
       getCodeBtn.addEventListener('click', async function () {
         var msg = byId('addMsg');
+        var clicks = incrementOAuthClicks();
+        if (clicks >= 2) {
+          var choice = await openOAuthChoiceModal();
+          if (!choice) {
+            getCodeBtn.disabled = false;
+            return;
+          }
+          var codeInput = byId('authCode');
+          if (choice === 'new') {
+            // Clear Huawei sign-in session before redirect so another account can be chosen
+            if (codeInput) { codeInput.value = ''; }
+            try { localStorage.removeItem('webdav_oauth_code'); } catch (e) { /* ignore */ }
+            try {
+              if (window.webdavHost && typeof window.webdavHost.clearOAuthCookies === 'function') {
+                window.webdavHost.clearOAuthCookies();
+              }
+            } catch (e) { /* ignore */ }
+            if (msg) { showInline(msg, t('oauth_choice_cleared'), ''); }
+          } else if (msg) {
+            // Keep the sign-in session and redirect so the existing code is silently refilled
+            showInline(msg, t('oauth_choice_existing_hint'), '');
+          }
+        }
         getCodeBtn.disabled = true;
         try {
-          // 4.2.10: ask backend for a fresh one-time state authorize URL (loopback callback)
+          // Ask the backend for a fresh one-time state authorize URL (plan B loopback callback)
           var resp = await api.post('/api/oauth/start', {});
           var url = (resp && resp.authorizeUrl) ? resp.authorizeUrl : '';
           if (!url) { throw new Error('no authorize url'); }
@@ -2743,6 +2827,7 @@
     }
     bindLanguageSwitch('adminLangSwitch');
     setupModal();
+    setupOAuthChoiceModal();
     setupSheetModals();
     setupTabs();
     setupCardControls();
