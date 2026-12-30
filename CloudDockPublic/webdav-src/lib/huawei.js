@@ -238,6 +238,10 @@ async function apiRequest(username, method, path, body = null, extra = {}) {
     return await requestWithTokenRetry(username, make);
 }
 
+async function recycleFile(username, fileId) {
+    return await apiJSON(username, 'PATCH', `/drive/v1/files/${encodeURIComponent(fileId)}?fields=*`, { recycled: true });
+}
+
 async function apiJSON(username, method, path, body = null, extra = {}) {
     const res = await apiRequest(username, method, path, body, extra);
     const parsed = config.safeJsonParse(res.raw);
@@ -258,5 +262,5 @@ module.exports = {
     usernameFromUserObject, getHeaderCaseInsensitive, parseBasicAuthHeader, usernameFromBasicAuthHeader, verifyBasicAuthPassword,
     extractUsernameFromCtx, resolveUser, requireUser, withUser,
     buildTokenRefreshPayload, refreshToken, getUserToken, requestWithTokenRetry,
-    apiRequest, apiJSON, updateAllHuaweiInfo
+    apiRequest, apiJSON, recycleFile, updateAllHuaweiInfo
 };

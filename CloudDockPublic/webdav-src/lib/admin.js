@@ -13,6 +13,7 @@ const path = require('path');
 const config = require('./config');
 const huawei = require('./huawei');
 const webdavServer = require('./webdav-server');
+const driveFs = require('./drive-fs');
 const oauthListener = require('./oauth-listener');
 const oauthFlow = require('./oauth-flow');
 const credentials = require('./credentials');
@@ -23,7 +24,7 @@ const { renderLoginPage, renderAdminPage, renderOAuthCallbackPage, loadI18n, nor
 const ADMIN_PORT = process.env.ADMIN_PORT || 3010;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 const DEFAULT_SESSION_SECRET = 'ab240164b920073c72aac9ffdac5b2c5d33e79c8beb0ecea';
-const APP_VERSION = process.env.APP_VERSION || '6.1.11';
+const APP_VERSION = process.env.APP_VERSION || '6.1.12';
 const WEBUI_DIR = path.join(__dirname, '..', 'webui');
 
 const adminApp = express();
@@ -176,6 +177,9 @@ adminApp.use((req, res, next) => {
     if (!safeEqual(token, req.session.csrfToken || '')) {
         return sendError(res, 403, 'csrf', 'Session expired; please refresh');
     }
+    // Any authenticated admin state change may alter cloud drive structure;
+    // invalidate path caches so subsequent WebDAV delete/move/put resolve fresh fileIds.
+    driveFs.clearPathCache();
     next();
 });
 

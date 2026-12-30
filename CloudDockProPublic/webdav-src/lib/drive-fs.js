@@ -66,15 +66,16 @@ async function listFolder(username, folderId) {
 
 async function getFileInfoById(username, fileId) { return await huawei.apiJSON(username, 'GET', `/drive/v1/files/${fileId}?fields=*`); }
 
-async function getFileIdByPath(username, fullPath) {
+async function getFileIdByPath(username, fullPath, opts) {
     fullPath = normalizePath(fullPath);
     if (fullPath === '/' || fullPath === '') return { fileId: 'root', mimeType: 'application/vnd.huawei-apps.folder' };
+    const noCache = !!(opts && opts.noCache);
     const norm = fullPath.endsWith('/') ? fullPath.slice(0, -1) : fullPath;
     const now = Date.now();
     const key = config.userKey(username);
     if (!pathCaches[key]) pathCaches[key] = new Map();
     const cache = pathCaches[key];
-    if (cache.has(norm) && cache.get(norm).expires > now) return cache.get(norm);
+    if (!noCache && cache.has(norm) && cache.get(norm).expires > now) return cache.get(norm);
     const parts = norm.split('/').filter(p => p);
     let currentId = 'root';
     for (let i = 0; i < parts.length; i++) {
@@ -151,7 +152,8 @@ async function uploadChunk(username, uploadUrl, start, end, total, chunk, mimeTy
     if (res.statusCode === 308) {
         const range = res.headers['range'];
         const rm = range ? /bytes=0-(\d+)/.exec(range) : null;
-        const uploaded = rm ? parseInt(rm[1], 10) + 1 : 0;
+        if (!rm) throw new Error('Chunk upload 308 without a valid Range header');
+        const uploaded = parseInt(rm[1], 10) + 1;
         return { completed: false, uploaded };
     }
     throw new Error(`Chunk upload failed ${res.statusCode}`);
@@ -172,7 +174,9 @@ async function uploadStream(username, parentId, fileName, fileSize, tempFilePath
             });
             const result = await uploadChunk(username, uploadUrl, start, end, fileSize, chunkBuffer, mimeType);
             if (result.completed) break;
-            start = result.uploaded !== undefined ? result.uploaded : end;
+            const nextStart = result.uploaded !== undefined ? result.uploaded : end;
+            if (!(nextStart > start)) throw new Error('Chunk upload stalled at byte ' + start);
+            start = nextStart;
         }
     }
 }
@@ -220,7 +224,7 @@ class HuaweiFileSystem extends webdav.FileSystem {
     _create(pObj, ctx, cb) {
         const p = this._normalize(pObj), norm = p === '/' ? '/' : p.replace(/\/$/, '');
         const type = ctx.type;
-        huawei.withUser(ctx, cb, async u => { if (type === webdav.ResourceType.File) { const key = config.userKey(u); if (!pathCaches[key]) pathCaches[key] = new Map(); pathCaches[key].set(norm, { fileId: 'virtual_' + Date.now(), mimeType: 'application/octet-stream', size: 0, editedTime: new Date().toISOString(), expires: Date.now() + 60000 }); return; } const parent = PATH.posix.dirname(p), folder = PATH.posix.basename(p); const parentInfo = await getFileIdByPath(u, parent); if (!parentInfo || String(parentInfo.fileId).startsWith('virtual_')) throw ERR_NOT_FOUND; await createFolder(u, parentInfo.fileId, folder); const key = config.userKey(u); if (pathCaches[key]) pathCaches[key].clear(); huawei.notifyStorageIndexDirty(u, 'webdav-mkdir'); });
+        huawei.withUser(ctx, cb, async u => { if (type === webdav.ResourceType.File) { const key = config.userKey(u); if (!pathCaches[key]) pathCaches[key] = new Map(); pathCaches[key].set(norm, { fileId: 'virtual_' + Date.now(), mimeType: 'application/octet-stream', size: 0, editedTime: new Date().toISOString(), expires: Date.now() + 60000 }); return; } const parent = PATH.posix.dirname(p), folder = PATH.posix.basename(p); const parentInfo = await getFileIdByPath(u, parent, { noCache: true }); if (!parentInfo || String(parentInfo.fileId).startsWith('virtual_')) throw ERR_NOT_FOUND; await createFolder(u, parentInfo.fileId, folder); const key = config.userKey(u); if (pathCaches[key]) pathCaches[key].clear(); huawei.notifyStorageIndexDirty(u, 'webdav-mkdir'); });
     }
 
     _openWriteStream(pObj, ctx, cb) {
@@ -235,9 +239,9 @@ class HuaweiFileSystem extends webdav.FileSystem {
                         const u = huawei.resolveUser(ctx);
                         if (!u) throw ERR_BAD_AUTH;
                         const size = FS.statSync(temp).size;
-                        const parentInfo = await getFileIdByPath(u, parent);
+                        const parentInfo = await getFileIdByPath(u, parent, { noCache: true });
                         if (!parentInfo || String(parentInfo.fileId).startsWith('virtual_')) throw ERR_NOT_FOUND;
-                        const existing = await getFileIdByPath(u, p);
+                        const existing = await getFileIdByPath(u, p, { noCache: true });
                         const mime = ctx.headers?.['content-type'] || getMimeType(fileName);
                         // Upload the new file first; only remove the previous version after the
                         // upload succeeds, so a failed upload can never destroy the cloud original.
@@ -260,12 +264,12 @@ class HuaweiFileSystem extends webdav.FileSystem {
 
     _delete(pObj, ctx, cb) {
         const p = this._normalize(pObj);
-        huawei.withUser(ctx, cb, async u => { if (p === '/') throw new Error('Cannot delete root'); const info = await getFileIdByPath(u, p); if (!info || String(info.fileId).startsWith('virtual_')) throw ERR_NOT_FOUND; if (features.isEnabled('recycleBin')) await huawei.recycleFile(u, info.fileId); else await deleteFile(u, info.fileId); const key = config.userKey(u); if (pathCaches[key]) pathCaches[key].clear(); huawei.notifyStorageIndexDirty(u, 'webdav-delete'); });
+        huawei.withUser(ctx, cb, async u => { if (p === '/') throw new Error('Cannot delete root'); const info = await getFileIdByPath(u, p, { noCache: true }); if (!info || String(info.fileId).startsWith('virtual_')) throw ERR_NOT_FOUND; if (features.isEnabled('recycleBin')) await huawei.recycleFile(u, info.fileId); else await deleteFile(u, info.fileId); const key = config.userKey(u); if (pathCaches[key]) pathCaches[key].clear(); huawei.notifyStorageIndexDirty(u, 'webdav-delete'); });
     }
 
     _move(fromObj, toObj, ctx, cb) {
         const from = this._normalize(fromObj), to = this._normalize(toObj);
-        huawei.withUser(ctx, cb, async u => { if (from === '/') throw new Error('Cannot move root'); const src = await getFileIdByPath(u, from); if (!src) throw ERR_NOT_FOUND; const destParent = PATH.posix.dirname(to), destName = PATH.posix.basename(to); let destParentId = 'root'; if (destParent !== '/' && destParent !== '.') { const dp = await getFileIdByPath(u, destParent); if (!dp) throw ERR_NOT_FOUND; destParentId = dp.fileId; } let newName = null, newParentId = null; if (destName !== PATH.posix.basename(from)) newName = destName; let curParent = 'root'; try { const fi = await getFileInfoById(u, src.fileId); curParent = fi.parentFolder?.[0] || 'root'; } catch (e) {} if (destParentId !== curParent) newParentId = destParentId; await updateFileMetadata(u, src.fileId, newName, newParentId); const key = config.userKey(u); if (pathCaches[key]) pathCaches[key].clear(); huawei.notifyStorageIndexDirty(u, 'webdav-move'); });
+        huawei.withUser(ctx, cb, async u => { if (from === '/') throw new Error('Cannot move root'); const src = await getFileIdByPath(u, from, { noCache: true }); if (!src) throw ERR_NOT_FOUND; const destParent = PATH.posix.dirname(to), destName = PATH.posix.basename(to); let destParentId = 'root'; if (destParent !== '/' && destParent !== '.') { const dp = await getFileIdByPath(u, destParent, { noCache: true }); if (!dp) throw ERR_NOT_FOUND; destParentId = dp.fileId; } let newName = null, newParentId = null; if (destName !== PATH.posix.basename(from)) newName = destName; let curParent = 'root'; try { const fi = await getFileInfoById(u, src.fileId); curParent = fi.parentFolder?.[0] || 'root'; } catch (e) {} if (destParentId !== curParent) newParentId = destParentId; await updateFileMetadata(u, src.fileId, newName, newParentId); const key = config.userKey(u); if (pathCaches[key]) pathCaches[key].clear(); huawei.notifyStorageIndexDirty(u, 'webdav-move'); });
     }
 }
 
