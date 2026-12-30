@@ -1,12 +1,12 @@
 云坞Pro公开版（CloudDock Pro Public）· 公开版
-包名：com.eric.clouddock.pro.public ｜ 版本：6.1.12 / 6001012
+包名：com.eric.clouddock.pro.public ｜ 版本：6.1.13 / 6001013
 NOTICE / 版权与上游来源声明
 
 OPEN SOURCE PROJECT INFORMATION
 开源项目信息
 
 Project / 项目: 云坞Pro公开版 / CloudDock Pro Public for HarmonyOS
-Copyright (c) 2026 何弘熙/Eric
+Copyright (c) 2026 Eric
 Source / 源码主站: https://github.com/Erichx29/CloudDock
 Mirror / 镜像（Gitee）: https://gitee.com/Erichx29/CloudDock
 Mirror / 镜像（GitCode）: https://gitcode.com/Eric_0129/CloudDock
@@ -50,10 +50,11 @@ HarmonyOS 托盘壳（ArkTS / NAPI C++ / 构建脚本）：
   - 6.1.5：前后端「项目地址」新增 GitHub 主站入口，Gitee / GitCode 标注为镜像，
     支持点击跳转；修复主站/镜像标签未走多语言文案的问题。
   - 6.1.6：修复应用内「项目地址」中 Gitee 镜像行错位显示的问题。
-  - 6.1.12：修复应用内「开源代码许可」中项目地址条目未同步的问题。
-  - 6.1.12：修复「获取新的授权码」仍回填旧账号的问题，彻底清除 WebView 中华为登录态（含 HttpOnly Cookie）后再跳转重新登录。
-  - 6.1.12：全面安全审计加固：WebDAV 直传强制校验 Basic 密码；覆盖写改为先上传成功后移除旧版本，避免上传失败丢失云端原文件；补强删除接口状态码校验与占位缓存防护。
-  - 6.1.12：加固路径缓存与删除保护：破坏性操作强制实时解析路径，避免外部改名后误删；修复分片上传 308 异常重试与 Range 缺失死循环；非 Pro 分支删除与覆盖旧版本移入华为云盘回收站；关闭应用数据系统备份（allowToBackupRestore=false）。
+  - 6.1.13：修复应用内「开源代码许可」中项目地址条目未同步的问题。
+  - 6.1.13：修复「获取新的授权码」仍回填旧账号的问题，彻底清除 WebView 中华为登录态（含 HttpOnly Cookie）后再跳转重新登录。
+  - 6.1.13：全面安全审计加固：WebDAV 直传强制校验 Basic 密码；覆盖写改为先上传成功后移除旧版本，避免上传失败丢失云端原文件；补强删除接口状态码校验与占位缓存防护。
+  - 6.1.13：加固路径缓存与删除保护：破坏性操作强制实时解析路径，避免外部改名后误删；修复分片上传 308 异常重试与 Range 缺失死循环；非 Pro 分支删除与覆盖旧版本移入华为云盘回收站；关闭应用数据系统备份（allowToBackupRestore=false）。
+  - 6.1.13：Pro 管理端写操作（批量操作、回收站恢复/清空等）统一失效路径缓存，避免管理端变更后 WebDAV 读取到旧路径；新增路径缓存一致性与上传失败保留旧文件集成测试。
 
 上游派生文件头部保留英文修改声明与日期区间。完整对应源码
 （Corresponding Source）随本工程提供：entry/src/main/ets/、entry/src/main/cpp/、

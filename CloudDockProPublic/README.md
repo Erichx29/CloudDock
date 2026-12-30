@@ -1,6 +1,6 @@
 # 云坞Pro公开版（CloudDock Pro Public）for HarmonyOS
 
-> 版本 `6.1.12 / 6001012` ｜ 协议 **GNU AGPL-3.0** ｜ 自建凭据（BYO）
+> 版本 `6.1.13 / 6001013` ｜ 协议 **GNU AGPL-3.0** ｜ 自建凭据（BYO）
 
 云坞Pro公开版是一款运行在 **HarmonyOS 电脑**上的华为云盘 WebDAV 客户端，属于云坞系列的**功能完整增强形态**。它把你自己的华为云盘映射为本机 WebDAV 服务，让文件管理器、剪辑软件、阅读器等支持 WebDAV 的应用直接访问云盘文件，同时提供功能丰富的本机管理页面，既管账号与配置，也能直接浏览云盘目录、在线预览、下载和整理文件。
 
@@ -179,7 +179,7 @@ WebDAV 服务与本机管理后台的全部运行依赖（含 74 个第三方 np
 
 ## 开源许可与致谢
 
-本项目版权所有：Copyright (c) 2026 何弘熙/Eric。本项目基于 [RzdPai/Huawei_Cloud_Webdav](https://github.com/RzdPai/Huawei_Cloud_Webdav)（AGPL-3.0）修改而来，整体以 **GNU AGPL-3.0** 开源。完整条款见 [LICENSE](LICENSE)，上游来源、修改说明、对应源码与第三方依赖声明见 [NOTICE](NOTICE) 与 [开源许可与致谢](docs/开源许可与致谢.md)。应用与后端「关于 → 开源代码许可」可滚动查看完整许可声明并一键复制。
+本项目版权所有：Copyright (c) 2026 Eric。本项目基于 [RzdPai/Huawei_Cloud_Webdav](https://github.com/RzdPai/Huawei_Cloud_Webdav)（AGPL-3.0）修改而来，整体以 **GNU AGPL-3.0** 开源。完整条款见 [LICENSE](LICENSE)，上游来源、修改说明、对应源码与第三方依赖声明见 [NOTICE](NOTICE) 与 [开源许可与致谢](docs/开源许可与致谢.md)。应用与后端「关于 → 开源代码许可」可滚动查看完整许可声明并一键复制。
 
 感谢上游项目及 `express`、`webdav-server` 等依赖库作者；点击「关于 → 致谢」可通过外部浏览器前往上游仓库。
 

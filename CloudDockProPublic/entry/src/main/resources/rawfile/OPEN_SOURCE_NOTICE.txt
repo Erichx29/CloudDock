@@ -9,7 +9,7 @@ OPEN SOURCE PROJECT INFORMATION
 开源项目信息
 
 Project / 项目: 云坞Pro公开版 / CloudDock Pro Public for HarmonyOS
-Copyright (c) 2026 何弘熙/Eric
+Copyright (c) 2026 Eric
 Source / 源码主站: https://github.com/Erichx29/CloudDock
 Mirror / 镜像（Gitee）: https://gitee.com/Erichx29/CloudDock
 Mirror / 镜像（GitCode）: https://gitcode.com/Eric_0129/CloudDock
@@ -21,7 +21,7 @@ source software licenses are granted by the respective right holders. And the
 open source software prevail all other license information with regard to the
 respective open source software contained in the product, including but not
 limited to End User Software Licensing Agreement. This notice is provided on
-behalf of 何弘熙/Eric.
+behalf of Eric.
 
 本产品随附开放源代码许可声明。本产品所含开源软件的许可由各自权利人授予；
 就本产品中包含的相应开源软件而言，开源许可证优先于其他许可信息（包括但
@@ -45,7 +45,7 @@ Copyright Notice and License Texts / 版权声明与许可证全文
 
 Software: CloudDock for HarmonyOS (derived from RzdPai/Huawei_Cloud_Webdav)
 Copyright notice:
-  Copyright (c) 2026 何弘熙/Eric
+  Copyright (c) 2026 Eric
   Copyright (c) 2023-2026 RzdPai and Huawei_Cloud_Webdav contributors
 License: GNU Affero General Public License, Version 3 (AGPL-3.0)
 Official text: https://www.gnu.org/licenses/agpl-3.0.txt
