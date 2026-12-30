@@ -6,6 +6,7 @@
  */
 const HTTPS = require('https');
 const QS = require('querystring');
+const crypto = require('crypto');
 const FS = require('fs');
 const PATH = require('path');
 const config = require('./config');
@@ -146,7 +147,7 @@ function getHeaderCaseInsensitive(headers, name) {
     return null;
 }
 
-function usernameFromBasicAuthHeader(authHeader) {
+function parseBasicAuthHeader(authHeader) {
     if (!authHeader || typeof authHeader !== 'string') return null;
     const m = authHeader.match(/^Basic\s+(.+)$/i);
     if (!m) return null;
@@ -154,8 +155,24 @@ function usernameFromBasicAuthHeader(authHeader) {
         const decoded = Buffer.from(m[1], 'base64').toString('utf8');
         const idx = decoded.indexOf(':');
         if (idx < 0) return null;
-        return config.normalizeUsername(decoded.slice(0, idx));
+        return { username: decoded.slice(0, idx), password: decoded.slice(idx + 1) };
     } catch (e) { return null; }
+}
+
+function usernameFromBasicAuthHeader(authHeader) {
+    const parsed = parseBasicAuthHeader(authHeader);
+    return parsed ? config.normalizeUsername(parsed.username) : null;
+}
+
+/** 校验 WebDAV Basic Auth 的用户名与密码是否匹配配置用户（常量时间比较密码） */
+function verifyBasicAuthPassword(authHeader, configUser) {
+    const parsed = parseBasicAuthHeader(authHeader);
+    if (!parsed || !configUser) return false;
+    if (config.normalizeUsername(parsed.username) !== config.normalizeUsername(configUser.username)) return false;
+    const a = Buffer.from(String(parsed.password || ''), 'utf8');
+    const b = Buffer.from(String(configUser.password || ''), 'utf8');
+    if (a.length === 0 || a.length !== b.length) return false;
+    return crypto.timingSafeEqual(a, b);
 }
 
 function extractUsernameFromCtx(ctx) {
@@ -373,12 +390,14 @@ async function recycleFile(username, fileId) {
 }
 
 async function deleteFilePermanently(username, fileId) {
-    await apiRequest(username, 'DELETE', `/drive/v1/files/${encodeURIComponent(fileId)}`);
+    const res = await apiRequest(username, 'DELETE', `/drive/v1/files/${encodeURIComponent(fileId)}`);
+    if (res.statusCode >= 400) throw new Error(`Permanent delete failed ${res.statusCode}: ${res.raw}`);
     return true;
 }
 
 async function emptyRecycleBin(username) {
-    await apiRequest(username, 'DELETE', '/drive/v1/files/recycle?containers=drive');
+    const res = await apiRequest(username, 'DELETE', '/drive/v1/files/recycle?containers=drive');
+    if (res.statusCode >= 400) throw new Error(`Empty recycle bin failed ${res.statusCode}: ${res.raw}`);
     return true;
 }
 
@@ -447,7 +466,7 @@ async function updateAllHuaweiInfo() {
 module.exports = {
     CLIENT_ID, CLIENT_SECRET, REDIRECT_URI, SCOPE, AUTHORIZE_URL, buildAuthorizeUrl, credentials,
     keepAliveAgent, httpsRequest, httpsRequestBinary, getHuaweiUserInfo, getThumbnailRaw, authorizeNewUser, exchangeAuthCode,
-    usernameFromUserObject, getHeaderCaseInsensitive, usernameFromBasicAuthHeader,
+    usernameFromUserObject, getHeaderCaseInsensitive, parseBasicAuthHeader, usernameFromBasicAuthHeader, verifyBasicAuthPassword,
     extractUsernameFromCtx, resolveUser, requireUser, withUser,
     buildTokenRefreshPayload, refreshToken, recordTokenFailure, getUserToken, requestWithTokenRetry,
     apiRequest, apiJSON, updateAllHuaweiInfo,

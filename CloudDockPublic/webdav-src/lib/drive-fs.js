@@ -94,7 +94,10 @@ async function createFolder(username, parentId, folderName) {
     return await huawei.apiJSON(username, 'POST', '/drive/v1/files?fields=*', { fileName: folderName, mimeType: 'application/vnd.huawei-apps.folder', parentFolder: [parentId] });
 }
 
-async function deleteFile(username, fileId) { await huawei.apiRequest(username, 'DELETE', `/drive/v1/files/${fileId}`); }
+async function deleteFile(username, fileId) {
+    const res = await huawei.apiRequest(username, 'DELETE', `/drive/v1/files/${encodeURIComponent(fileId)}`);
+    if (res.statusCode >= 400) throw new Error(`Delete failed ${res.statusCode}: ${res.raw}`);
+}
 
 async function updateFileMetadata(username, fileId, newName = null, newParentId = null) {
     const updates = {};
@@ -146,7 +149,8 @@ async function uploadChunk(username, uploadUrl, start, end, total, chunk, mimeTy
     if (res.statusCode === 200 || res.statusCode === 201) return { completed: true };
     if (res.statusCode === 308) {
         const range = res.headers['range'];
-        const uploaded = range ? parseInt(range.match(/bytes=0-(\d+)/)[1]) + 1 : 0;
+        const rm = range ? /bytes=0-(\d+)/.exec(range) : null;
+        const uploaded = rm ? parseInt(rm[1], 10) + 1 : 0;
         return { completed: false, uploaded };
     }
     throw new Error(`Chunk upload failed ${res.statusCode}`);
@@ -233,9 +237,11 @@ class HuaweiFileSystem extends webdav.FileSystem {
                         const parentInfo = await getFileIdByPath(u, parent);
                         if (!parentInfo || String(parentInfo.fileId).startsWith('virtual_')) throw ERR_NOT_FOUND;
                         const existing = await getFileIdByPath(u, p);
-                        if (existing && !String(existing.fileId).startsWith('virtual_')) await deleteFile(u, existing.fileId);
                         const mime = ctx.headers?.['content-type'] || getMimeType(fileName);
+                        // Upload the new file first; only remove the previous version after the
+                        // upload succeeds, so a failed upload can never destroy the cloud original.
                         await uploadStream(u, parentInfo.fileId, fileName, size, temp, mime);
+                        if (existing && !String(existing.fileId).startsWith('virtual_')) await deleteFile(u, existing.fileId);
                         const key = config.userKey(u);
                         if (pathCaches[key]) pathCaches[key].clear();
                         cb2();
@@ -249,7 +255,7 @@ class HuaweiFileSystem extends webdav.FileSystem {
 
     _delete(pObj, ctx, cb) {
         const p = this._normalize(pObj);
-        huawei.withUser(ctx, cb, async u => { if (p === '/') throw new Error('Cannot delete root'); const info = await getFileIdByPath(u, p); if (!info) throw ERR_NOT_FOUND; await deleteFile(u, info.fileId); const key = config.userKey(u); if (pathCaches[key]) pathCaches[key].clear(); });
+        huawei.withUser(ctx, cb, async u => { if (p === '/') throw new Error('Cannot delete root'); const info = await getFileIdByPath(u, p); if (!info || String(info.fileId).startsWith('virtual_')) throw ERR_NOT_FOUND; await deleteFile(u, info.fileId); const key = config.userKey(u); if (pathCaches[key]) pathCaches[key].clear(); });
     }
 
     _move(fromObj, toObj, ctx, cb) {

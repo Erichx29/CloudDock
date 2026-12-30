@@ -129,7 +129,9 @@ async function startServer() {
                 const authHeader = huawei.getHeaderCaseInsensitive(req.headers, 'authorization');
                 const username = huawei.usernameFromBasicAuthHeader(authHeader);
                 const configUser = username ? config.findConfigUser(username) : null;
-                if (configUser) {
+                // Direct GET bypasses webdav-server's HTTPBasicAuthentication; verify the
+                // Basic password against the configured WebDAV user before streaming cloud content.
+                if (configUser && huawei.verifyBasicAuthPassword(authHeader, configUser)) {
                     const info = await driveFs.getFileIdByPath(configUser.username, cleanPath);
                     if (info && info.mimeType !== 'application/vnd.huawei-apps.folder') {
                         const range = huawei.getHeaderCaseInsensitive(req.headers, 'range');

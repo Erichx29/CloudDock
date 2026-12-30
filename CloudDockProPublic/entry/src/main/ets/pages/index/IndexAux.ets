@@ -82,7 +82,7 @@ export class WebdavHostBridge {
 
   /** 6.1.8: 清除华为 OAuth 登录态 Cookie（含父域与常见路径），确保再次获取授权码可切换账号 */
   clearOAuthCookies(): void {
-    const adminUrl = 'http://127.0.0.1:3010/';
+    const adminUrl = 'http://127.0.0.1:3000/';
     let adminCookie = '';
     try {
       adminCookie = webview.WebCookieManager.fetchCookieSync(adminUrl);

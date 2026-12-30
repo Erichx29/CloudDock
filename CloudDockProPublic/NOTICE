@@ -1,5 +1,5 @@
 云坞Pro公开版（CloudDock Pro Public）· 公开版
-版本：6.1.10 / 6001010
+版本：6.1.11 / 6001011
 NOTICE / 版权与上游来源声明
 
 OPEN SOURCE PROJECT INFORMATION
@@ -51,7 +51,8 @@ HarmonyOS 托盘壳（ArkTS / NAPI C++ / 构建脚本）：
     支持点击跳转；修复主站/镜像标签未走多语言文案的问题。
   - 6.1.6：修复应用内「项目地址」中 Gitee 镜像行错位显示的问题。
   - 6.1.7：修复应用内「开源代码许可」中项目地址条目未同步的问题。
-  - 6.1.10：修复「获取新的授权码」仍回填旧账号的问题，彻底清除 WebView 中华为登录态（含 HttpOnly Cookie）后再跳转重新登录。
+  - 6.1.11：修复「获取新的授权码」仍回填旧账号的问题，彻底清除 WebView 中华为登录态（含 HttpOnly Cookie）后再跳转重新登录。
+  - 6.1.11：全面安全审计加固：WebDAV 直传强制校验 Basic 密码；覆盖写改为先上传成功后移除旧版本，避免上传失败丢失云端原文件；补强删除接口状态码校验与占位缓存防护。
 
 上游派生文件头部保留英文修改声明与日期区间。完整对应源码
 （Corresponding Source）随本工程提供：entry/src/main/ets/、entry/src/main/cpp/、

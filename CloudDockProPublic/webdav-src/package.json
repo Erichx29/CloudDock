@@ -1,6 +1,6 @@
 {
   "name": "clouddock-webdav-backend",
-  "version": "6.1.10",
+  "version": "6.1.11",
   "private": true,
   "description": "CloudDock WebDAV backend runtime dependencies",
   "license": "AGPL-3.0",

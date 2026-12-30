@@ -88,6 +88,8 @@ module.exports = {
     userKey: config.userKey,
     findConfigUser: config.findConfigUser,
     usernameFromUserObject: huawei.usernameFromUserObject,
+    parseBasicAuthHeader: huawei.parseBasicAuthHeader,
+    verifyBasicAuthPassword: huawei.verifyBasicAuthPassword,
     normalizeUserConfigList: config.normalizeUserConfigList,
     buildTokenRefreshPayload: huawei.buildTokenRefreshPayload,
     safeJsonParse: config.safeJsonParse,
